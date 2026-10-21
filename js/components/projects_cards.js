@@ -8,15 +8,18 @@ function renderProjectCards() {
         return;
     }
     const cardsHTML = projects.map(project => `
-        <div class="project-card">
+        <div class="project-card" style="cursor: pointer;"
+             onclick="window.open('${project.url}', '_blank', 'noopener,noreferrer')">
             <h3>
-                <a href="projects/${project.pageUrl}">${escapeHtml(project.name)}</a>
+                <a href="${project.url}" target="_blank" rel="noopener noreferrer"
+                   onclick="event.stopPropagation()">${escapeHtml(project.name)}</a>
             </h3>
             <p class="project-description" style="text-align: justify;">${escapeHtml(project.shortDesc)}</p>
             <div class="project-meta">
                 <span class="project-language">💻 ${escapeHtml(project.language)}</span>
                 <span class="project-link">
-                    <a href="projects/${project.pageUrl}">Подробнее</a>
+                    <a href="${project.url}" target="_blank" rel="noopener noreferrer"
+                       onclick="event.stopPropagation()">Подробнее</a>
                 </span>
             </div>
         </div>
