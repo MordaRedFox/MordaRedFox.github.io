@@ -192,6 +192,7 @@ function updateAchievementsToggleButton() {
 }
 
 function toggleAchievements() {
+    const wasExpanded = achievementsExpanded;
     achievementsExpanded = !achievementsExpanded;
     document.querySelectorAll(".achievement-card").forEach((card, idx) => {
         if (idx < ACHIEVEMENTS_VISIBLE_COUNT) return;
@@ -199,6 +200,25 @@ function toggleAchievements() {
     });
     updateAchievementsToggleButton();
     requestAnimationFrame(alignAchievementCards);
+    if (wasExpanded) {
+        const btn = document.getElementById("achievementsToggleBtn");
+        scrollAchievementsToggleIntoCenter(btn);
+    }
+}
+
+function scrollAchievementsToggleIntoCenter(btn) {
+    if (!btn) return;
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            btn.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "center",
+                inline: "nearest"
+            });
+        });
+    });
 }
 
 function alignAchievementCards() {

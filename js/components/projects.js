@@ -92,12 +92,32 @@ function updateProjectsToggleButton() {
 }
 
 function toggleProjects() {
+    const wasExpanded = projectsExpanded;
     projectsExpanded = !projectsExpanded;
     document.querySelectorAll(".project-card").forEach((card, idx) => {
         if (idx < PROJECTS_VISIBLE_COUNT) return;
         card.classList.toggle("is-hidden", !projectsExpanded);
     });
     updateProjectsToggleButton();
+    if (wasExpanded) {
+        const btn = document.getElementById("projectsToggleBtn");
+        scrollProjectsToggleIntoCenter(btn);
+    }
+}
+
+function scrollProjectsToggleIntoCenter(btn) {
+    if (!btn) return;
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            btn.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "center",
+                inline: "nearest"
+            });
+        });
+    });
 }
 
 function escapeHtml(str) {
