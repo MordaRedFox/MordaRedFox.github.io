@@ -12,6 +12,7 @@
     <link rel="manifest" href="media/icons/site.webmanifest">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/binary.css">
+    <link rel="stylesheet" href="css/skills.css">
     <link rel="stylesheet" href="css/achievements.css">
     <link rel="stylesheet" href="css/projects.css">
     <link rel="stylesheet" href="css/certificates.css">
@@ -28,7 +29,7 @@
         <section class="about" id="about">
             <div class="about-card">
                 <div class="about-avatar">
-                    <img src="media/main/me.jpg" alt="Владислав Куропатин"
+                    <img src="media/main/me.JPG" alt="Владислав Куропатин"
                          class="avatar-image">
                 </div>
                 <div class="about-info">
@@ -76,76 +77,8 @@
         </section>
         <section class="skills-section" id="skills">
             <h2 class="section-title">🧠 Навыки и инструменты</h2>
-            <div class="skills-grid">
-                <div class="skills-category">
-                    <h3>💻 Языки программирования</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">C++17/20</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">C#</span>
-                        <span class="skill-tag">Go</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                    </div>
-                </div>
-                <div class="skills-category">
-                    <h3>🛠 Инструменты и технологии</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">STL</span>
-                        <span class="skill-tag">Smart Pointers</span>
-                        <span class="skill-tag">Move Semantics</span>
-                        <span class="skill-tag">RAII</span>
-                        <span class="skill-tag">Design Patterns (GoF)</span>
-                        <span class="skill-tag">OOP</span>
-                        <span class="skill-tag">SOLID</span>
-                        <span class="skill-tag">DRY</span>
-                        <span class="skill-tag">CMake</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Linux</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">CI/CD</span>
-                        <span class="skill-tag">Kubernetes</span>
-                        <span class="skill-tag">Visual Studio</span>
-                        <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">REST</span>
-                        <span class="skill-tag">gRPC</span>
-                        <span class="skill-tag">HTTP/HTTPS</span>
-                        <span class="skill-tag">TCP/IP</span>
-                        <span class="skill-tag">DNS/SSH</span>
-                        <span class="skill-tag">SSL/TLS</span>
-                    </div>
-                </div>
-                <div class="skills-category">
-                    <h3>📊 Data Science / ML</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">PyTorch</span>
-                        <span class="skill-tag">scikit-learn</span>
-                        <span class="skill-tag">pandas</span>
-                        <span class="skill-tag">NumPy</span>
-                        <span class="skill-tag">SciPy</span>
-                        <span class="skill-tag">Matplotlib</span>
-                        <span class="skill-tag">Seaborn</span>
-                        <span class="skill-tag">Jupyter</span>
-                        <span class="skill-tag">PyTest</span>
-                        <span class="skill-tag">PyYAML</span>
-                    </div>
-                </div>
-                <div class="skills-category">
-                    <h3>📖 В процессе изучения / Планы</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">C++ Advanced</span>
-                        <span class="skill-tag">Vulkan</span>
-                        <span class="skill-tag">Rust</span>
-                        <span class="skill-tag">Flutter</span>
-                        <span class="skill-tag">C++ Concurrency</span>
-                        <span class="skill-tag">GitLab CI</span>
-                        <span class="skill-tag">Jenkins</span>
-                        <span class="skill-tag">TensorFlow</span>
-                    </div>
-                </div>
+            <div class="skills-grid" id="skillsGrid">
+                <div class="loading-skills">Загрузка навыков...</div>
             </div>
         </section>
         <section class="achievements" id="achievements">
@@ -178,10 +111,11 @@
     <script src="js/vendor/pdfjs/pdf.min.js"></script>
     <script src="js/utils/update_year.js"></script>
     <script src="js/utils/binary.js"></script>
+    <script src="js/data/skills_data.js"></script>
     <script src="js/data/achievements_data.js"></script>
     <script src="js/data/projects_data.js"></script>
     <script src="js/data/certificates_data.js"></script>
-    <script src="js/components/skills_align.js"></script>
+    <script src="js/components/skills.js"></script>
     <script src="js/components/achievements.js"></script>
     <script src="js/components/projects.js"></script>
     <script src="js/components/certificates.js"></script>
