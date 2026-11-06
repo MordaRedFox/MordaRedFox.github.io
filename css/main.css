@@ -179,49 +179,10 @@ body {
     }
 }
 
-.education {
-    margin-bottom: 3rem;
-    animation: fadeInUp 0.8s ease-out 0.15s backwards;
-}
-
-.education-card {
-    background: white;
-    border-radius: 1.5rem;
-    padding: 1.8rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2rem;
-    box-shadow: 0 15px 25px -10px rgba(0,0,0,0.05);
-    border: 1px solid rgba(20,184,166,0.2);
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-
-.education-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
-    border-color: var(--teal);
-}
-
-.education-item h3 {
-    font-size: 1.3rem;
-    color: #0f172a;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.education-item p {
-    color: #334155;
-    margin-bottom: 0.3rem;
-    font-size: 0.95rem;
-}
-
 .projects {
     margin-bottom: 3rem;
 }
 
-/* Адаптивные стили */
 @media (max-width: 1200px) {
     .container {
         padding: 1.8rem;
@@ -257,11 +218,6 @@ body {
     .projects-grid {
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 1.8rem;
-    }
-
-    .education-card {
-        padding: 1.5rem;
-        gap: 1.5rem;
     }
 }
 
@@ -303,16 +259,6 @@ body {
     .projects-grid {
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 1.5rem;
-    }
-
-    .education-card {
-        grid-template-columns: 1fr;
-        gap: 1.3rem;
-        padding: 1.3rem;
-    }
-
-    .education-item h3 {
-        font-size: 1.2rem;
     }
 
     .footer {
@@ -385,19 +331,6 @@ body {
         gap: 1.2rem;
     }
 
-    .education-card {
-        padding: 1.2rem;
-        border-radius: 1.2rem;
-    }
-
-    .education-item h3 {
-        font-size: 1.1rem;
-    }
-
-    .education-item p {
-        font-size: 0.85rem;
-    }
-
     .loading {
         padding: 2rem;
         font-size: 1rem;
@@ -463,19 +396,6 @@ body {
         gap: 1rem;
     }
 
-    .education-card {
-        padding: 1rem;
-    }
-
-    .education-item h3 {
-        font-size: 1rem;
-        gap: 0.3rem;
-    }
-
-    .education-item p {
-        font-size: 0.8rem;
-    }
-
     .loading {
         padding: 1.5rem;
         font-size: 0.9rem;
@@ -526,18 +446,6 @@ body {
 
     .section-title {
         font-size: 1.2rem;
-    }
-
-    .education-card {
-        padding: 0.8rem;
-    }
-
-    .education-item h3 {
-        font-size: 0.9rem;
-    }
-
-    .education-item p {
-        font-size: 0.75rem;
     }
 
     .footer {
@@ -594,18 +502,6 @@ body {
 
     .projects-grid {
         gap: 0.8rem;
-    }
-
-    .education-card {
-        padding: 0.6rem;
-    }
-
-    .education-item h3 {
-        font-size: 0.85rem;
-    }
-
-    .education-item p {
-        font-size: 0.7rem;
     }
 
     .loading {

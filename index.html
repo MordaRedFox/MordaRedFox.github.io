@@ -12,6 +12,7 @@
     <link rel="manifest" href="media/icons/site.webmanifest">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/binary.css">
+    <link rel="stylesheet" href="css/education.css">
     <link rel="stylesheet" href="css/skills.css">
     <link rel="stylesheet" href="css/achievements.css">
     <link rel="stylesheet" href="css/projects.css">
@@ -54,25 +55,8 @@
         </section>
         <section class="education" id="education">
             <h2 class="section-title">🎓 Образование</h2>
-            <div class="education-card">
-                <div class="education-item">
-                    <h3>РТУ МИРЭА</h3>
-                    <p>Институт кибербезопасности и цифровых технологий (ИКБ) · Москва</p>
-                    <p>Студент 2 курса бакалавриата · 2025–2029 г.</p>
-                    <p><strong>Направление подготовки (09.03.02)</strong> – 
-                        «Информационные системы и технологии»</p>
-                    <p><strong>Программа обучения</strong> – «Разработка 
-                        кроссплатформенных бизнес-приложений»</p>
-                </div>
-                <div class="education-item">
-                    <h3>Дополнительное образование и курсы</h3>
-                    <p>• «Кибербезопасность данных, ОС и приложений» | <strong>РТУ МИРЭА</strong> (элитная подготовка, 2025–2026)</p>
-                    <p>• «Введение в алгоритмы на C++» | <strong>Сириус</strong></p>
-                    <p>• «Введение в машинное обучение» | <strong>Сириус</strong></p>
-                    <p>• «Deep Learning» | <strong>Сириус</strong></p>
-                    <p>• «Natural Language Processing (NLP)» | <strong>Сириус</strong></p>
-                    <p>• «Анализ данных на Python» | <strong>Сириус</strong></p>
-                </div>
+            <div id="educationContainer">
+                <div class="loading-education">Загрузка образования...</div>
             </div>
         </section>
         <section class="skills-section" id="skills">
@@ -111,10 +95,12 @@
     <script src="js/vendor/pdfjs/pdf.min.js"></script>
     <script src="js/utils/update_year.js"></script>
     <script src="js/utils/binary.js"></script>
+    <script src="js/data/education_data.js"></script>
     <script src="js/data/skills_data.js"></script>
     <script src="js/data/achievements_data.js"></script>
     <script src="js/data/projects_data.js"></script>
     <script src="js/data/certificates_data.js"></script>
+    <script src="js/components/education.js"></script>
     <script src="js/components/skills.js"></script>
     <script src="js/components/achievements.js"></script>
     <script src="js/components/projects.js"></script>
