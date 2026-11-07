@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💼 Портфолио C++ разработчика
+# 💼 Портфолио C++ 17/20 разработчика / Data Scientist
 
 ## Change language: [English](README.en.md)
 
@@ -17,7 +17,7 @@
 
 <div align="justify">
 
-Мой сайт-портфолио, который содержит информацию об образовании, навыках, достижениях и проектах. Реализован с акцентом на адаптивность, современный дизайн и удобную навигацию.
+Мой сайт-портфолио, который содержит информацию обо мне, об образовании, о навыках, достижениях, проектах, моих сертификатах. Реализован с акцентом на адаптивность, современный дизайн и удобную навигацию.
 
 Посмотреть онлайн: https://mordaredfox.github.io/
 
@@ -66,39 +66,46 @@
 ```bash
 portfolio/
 ├── css/
-│   ├── binary.css                    # Стили для двоичного кода по бокам
-│   ├── main_certificate.css          # Стили для карточек сертификатов
-│   ├── main_project_card.css         # Стили карточек проектов
-│   ├── main.css                      # Основные стили (главная страница)
-│   ├── project.css                   # Стили для страниц проектов
-│   └── social_credit.css             # Стили для мемной анимации при лайке
+│   ├── achievements.css
+│   ├── binary.css
+│   ├── certificates.css
+│   ├── education.css
+│   ├── main.css
+│   ├── project.css
+│   └── skills.css
+│
 ├── js/
 │   ├── components/
-│   │   ├── achievements.js           # Рендер карточек достижений
-│   │   ├── certificates.js           # Рендер карточек сертификатов
-│   │   ├── nav.js                    # Добавляет навигационное меню для проектов
-│   │   ├── projects_cards.js         # Рендер карточек проектов
-│   │   ├── screenshots_modal.js      # Работа с модальными окнами в карточках проектов
-│   │   └── skills_align.js           # Выравнивает заголовки карточек навыков
+│   │   ├── achievements.js
+│   │   ├── avatar_modal.js
+│   │   ├── certificates.js
+│   │   ├── education.js
+│   │   ├── projects.js
+│   │   └── skills.js
+│   │
 │   ├── data/
-│   │   ├── achievements_data.js      # Данные карточек моих достижений
-│   │   ├── certificates_data.js      # Данные карточек моих сертификатов
-│   │   └── projects_data.js          # Данные карточек моих проектов
-│   └── utils/
-│       ├── binary.js                 # Добавление двоичного кода по бокам страницы
-│       └── update_year.js            # Автообновление года в футере
-├── media/                            # Используемые медиафайлы
+│   │   ├── achievements_data.js
+│   │   ├── certificates_data.js
+│   │   ├── education_data.js
+│   │   ├── projects_data.js
+│   │   └── skills_data.js
+│   │
+│   ├── utils/
+│   │   ├── binary.js
+│   │   └── update_year.js
+│   │
+│   └── vendor/pdfjs/
+│       ├── pdf.min.js
+│       └── pdf.worker.min.js
+│
+├── media/
 │   ├── achievements/
 │   ├── certificates/
 │   ├── icons/
 │   ├── main/
-│   ├── project_pizzeria/
 │   └── sounds/
-├── projects/
-│   ├── project_ml.html               # Проект по изучению ML
-│   ├── project_pizzeria.html         # Проект с сайтом пиццерии
-│   └── project_telegram_bot.html     # Проект с телеграм ботом
-├── index.html                        # Главная страница
+│
+├── index.html
 ├── LICENSE
 ├── README.en.md
 └── README.md
@@ -106,20 +113,211 @@ portfolio/
 
 ---
 
-## ✨ Особенности
-- **Адаптивность** – корректное отображение на всех устройствах (от смартфонов до десктопов)
-- **Модульность** – данные проектов и достижений вынесены в отдельные JS-файлы для легкого обновления
-- **Безопасность** – экранирование HTML при вставке пользовательских данных (защита от XSS)
-- **Модальное окно** – просмотр скриншотов проектов в полноразмерном режиме
-- **Анимации** – плавное появление карточек, hover-эффекты, градиенты
+## Типографика и адаптив
+
+<div align="justify">
+
+В проекте используется **единая типографическая шкала** для всех секций сайта. Это гарантирует, что шрифты, размеры и иерархия выглядят согласованно на всех брейкпоинтах, а не разрозненно между блоками.
+
+</div>
+
+### Уровни типографики
+
+<div align="center">
+
+<table>
+    <tr align="center">
+        <th><strong>Уровень</strong></th>
+        <th><strong>Назначение</strong></th>
+        <th><strong>Примеры селекторов</strong></th>
+    </tr>
+    <tr align="center">
+        <td><strong>H1 - Hero</strong></td>
+        <td align="left">Заголовок имени в hero-секции</td>
+        <td align="left"><code>.hero-title</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H2 - Section</strong></td>
+        <td align="left">Заголовки секций страницы (Образование, Навыки, Достижения, Проекты, Сертификаты)</td>
+        <td align="left"><code>.section-title</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H2 - About</strong></td>
+        <td align="left">Заголовок "Обо мне" (чуть меньше Section, чтобы не спорить)</td>
+        <td align="left"><code>.about-info h2</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H3 - Card</strong></td>
+        <td align="left">Названия карточек во всех секциях</td>
+        <td align="left"><code>.skills-title</code>, <code>.education-main-info h3</code>, <code>.achievement-title</code>, <code>.certificate-category-title</code>, <code>.project-card h3</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H4 - Subsection</strong></td>
+        <td align="left">Подзаголовки внутри карточек</td>
+        <td align="left"><code>.education-courses-title</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>Body</strong></td>
+        <td align="left">Основной текст описаний</td>
+        <td align="left"><code>.about-info p</code>, <code>.project-description</code>, <code>.achievement-description</code>, <code>.certificate-description</code>, <code>.education-subtitle</code></td>
+    </tr>
+</table>
+
+</div>
+
+### Шкала по брейкпоинтам
+
+<div align="center">
+
+<table>
+    <tr align="center">
+        <th><strong>Элемент</strong></th>
+        <th><strong>Base</strong></th>
+        <th><strong>≤1200</strong></th>
+        <th><strong>≤992</strong></th>
+        <th><strong>≤768</strong></th>
+        <th><strong>≤576</strong></th>
+        <th><strong>≤480</strong></th>
+        <th><strong>≤360</strong></th>
+    </tr>
+    <tr align="center">
+        <td><strong>H1</strong> (hero-title)</td>
+        <td><code>3rem</code></td>
+        <td><code>2.7rem</code></td>
+        <td><code>2.4rem</code></td>
+        <td><code>2rem</code></td>
+        <td><code>1.6rem</code></td>
+        <td><code>1.4rem</code></td>
+        <td><code>1.2rem</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H2 Section</strong> (section-title)</td>
+        <td><code>2rem</code></td>
+        <td><code>1.9rem</code></td>
+        <td><code>1.8rem</code></td>
+        <td><code>1.6rem</code></td>
+        <td><code>1.45rem</code></td>
+        <td><code>1.3rem</code></td>
+        <td><code>1.15rem</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H2 About</strong> (about-info h2)</td>
+        <td><code>1.75rem</code></td>
+        <td><code>1.65rem</code></td>
+        <td><code>1.55rem</code></td>
+        <td><code>1.4rem</code></td>
+        <td><code>1.3rem</code></td>
+        <td><code>1.15rem</code></td>
+        <td><code>1rem</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H3 Card</strong> (все карточки)</td>
+        <td><code>1.3rem</code></td>
+        <td><code>1.25rem</code></td>
+        <td><code>1.2rem</code></td>
+        <td><code>1.15rem</code></td>
+        <td><code>1.1rem</code></td>
+        <td><code>1rem</code></td>
+        <td><code>0.9rem</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>H4 Subsection</strong> (courses title)</td>
+        <td><code>1.1rem</code></td>
+        <td><code>1.05rem</code></td>
+        <td><code>1rem</code></td>
+        <td><code>0.95rem</code></td>
+        <td><code>0.9rem</code></td>
+        <td><code>0.85rem</code></td>
+        <td><code>0.8rem</code></td>
+    </tr>
+    <tr align="center">
+        <td><strong>Body</strong> (описания)</td>
+        <td><code>0.95rem</code></td>
+        <td><code>0.9rem</code></td>
+        <td><code>0.85rem</code></td>
+        <td><code>0.82rem</code></td>
+        <td><code>0.78rem</code></td>
+        <td><code>0.74rem</code></td>
+        <td><code>0.7rem</code></td>
+    </tr>
+</table>
+
+</div>
+
+### Иерархия и соотношения
+
+<div align="justify">
+
+- **Section > Card** с запасом **28–54%** на всех брейкпоинтах.
+- **About H2** - на **15% меньше Section**, чтобы не конкурировать с заголовками блоков.
+- **Все H3 Card** одинакового размера во всех секциях (навыки, образование, достижения, сертификаты, проекты).
+- **Все Body** одинакового размера во всех описаниях.
+
+</div>
+
+### Декоративные элементы (не входят в шкалу)
+
+<div align="center">
+
+<table>
+    <tr align="center">
+        <th><strong>Элемент</strong></th>
+        <th><strong>Размер</strong></th>
+        <th><strong>Где</strong></th>
+    </tr>
+    <tr align="center">
+        <td><code>.section-icon</code> (бейдж в заголовке)</td>
+        <td align="left"><code>2.25rem → 1.4rem</code> (по брейкпоинтам)</td>
+        <td align="left"><code>main.css</code></td>
+    </tr>
+    <tr align="center">
+        <td><code>.skills-icon</code> (бейдж категории)</td>
+        <td align="left"><code>2.5rem → 1.75rem</code></td>
+        <td align="left"><code>skills.css</code></td>
+    </tr>
+    <tr align="center">
+        <td><code>.skill-tag</code> (чип технологии)</td>
+        <td align="left"><code>0.8rem → 0.62rem</code></td>
+        <td align="left"><code>skills.css</code></td>
+    </tr>
+    <tr align="center">
+        <td><code>.project-stack-tag</code> (чип стека)</td>
+        <td align="left"><code>0.7rem → 0.5rem</code></td>
+        <td align="left"><code>projects.css</code></td>
+    </tr>
+    <tr align="center">
+        <td><code>.like-count</code> (счетчик лайков)</td>
+        <td align="left"><code>0.75rem → 0.45rem</code></td>
+        <td align="left"><code>achievements.css</code></td>
+    </tr>
+</table>
+
+</div>
+
+### Брейкпоинты
+
+<div align="justify">
+
+Все секции синхронизированы по 7 брейкпоинтам:
+
+</div>
+
+```bash
+≤ 1200px  - планшеты (ландшафт)
+≤ 992px   - планшеты (портрет)
+≤ 768px   - большие телефоны / маленькие планшеты
+≤ 576px   - телефоны (стандарт)
+≤ 480px   - телефоны (узкие)
+≤ 360px   - телефоны (очень узкие, минимум)
+```
 
 ---
 
-## ⚠️ Важное примечание
-Этот проект был разработан начинающим программистом-самоучкой. Код может содержать:
-- ❌ Ошибки и баги
-- ⚡ Неоптимальные решения
-- 🛡️ Недочёты в архитектуре
+## ✨ Особенности
+- **Адаптивность** – корректное отображение на всех устройствах (от смартфонов до десктопов)
+- **Модульность** – данные достижений, сертификатов, образования, проектов и навыков вынесены в отдельные JS-файлы для легкого обновления
+- **Модальное окно** – просмотр скриншотов проектов и аватарки в полноразмерном режиме
+- **Анимации** – плавное появление карточек, hover-эффекты, градиенты
 
 ---
 
