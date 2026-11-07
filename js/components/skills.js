@@ -5,7 +5,9 @@ function renderSkills() {
     const cfg = window.skillsData || {};
     const categories = Array.isArray(cfg) ? cfg : (cfg.categories || []);
     if (!Array.isArray(categories) || categories.length === 0) {
-        grid.innerHTML = '<div class="loading-skills">Навыки пока не загружены</div>';
+        grid.innerHTML =
+            '<div class="loading-skills">' +
+            'Навыки пока не загружены</div>';
         return;
     }
     grid.innerHTML = categories.map(renderSkillCategory).join('');
@@ -23,7 +25,8 @@ function renderSkillCategory(category) {
     const iconSvg = renderIcon(category.icon);
     const groupsHtml = groups.map(function (group) {
         const labelHtml = group.name
-            ? '<div class="skills-group-label">' + escapeHtml(group.name) + '</div>'
+            ? '<div class="skills-group-label">' +
+                escapeHtml(group.name) + '</div>'
             : '';
         const chipsHtml = group.skills.map(renderSkillChip).join('');
         return (
@@ -36,7 +39,8 @@ function renderSkillCategory(category) {
     return (
         '<div class="skills-category">' +
             '<div class="skills-header">' +
-                '<div class="skills-icon" aria-hidden="true">' + iconSvg + '</div>' +
+                '<div class="skills-icon" aria-hidden="true">' +
+                    iconSvg + '</div>' +
                 '<h3 class="skills-title">' + title + '</h3>' +
             '</div>' +
             '<div class="skills-groups">' + groupsHtml + '</div>' +
@@ -94,8 +98,11 @@ function renderSkillChip(skill) {
     if (iconCfg.type === 'img') {
         return (
             '<span class="skill-tag skill-tag--with-icon">' +
-                '<img class="skill-tag-icon" src="' + iconCfg.src + '" alt="" loading="lazy" ' +
-                    'onerror="this.parentElement.classList.remove(\'skill-tag--with-icon\');this.remove();">' +
+                '<img class="skill-tag-icon" src="' +
+                    iconCfg.src +
+                    '" alt="" loading="lazy" ' +
+                    'onerror="this.parentElement.classList.remove(' +
+                    '\'skill-tag--with-icon\');this.remove();">' +
                 escaped +
             '</span>'
         );

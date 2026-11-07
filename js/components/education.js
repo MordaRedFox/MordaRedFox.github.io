@@ -6,7 +6,9 @@ function renderEducation() {
     const hasUniversity = data.university && data.university.name;
     const hasCourses = Array.isArray(data.courses) && data.courses.length > 0;
     if (!hasUniversity && !hasCourses) {
-        container.innerHTML = '<div class="loading-education">Образование пока не загружено</div>';
+        container.innerHTML =
+            '<div class="loading-education">' +
+            'Образование пока не загружено</div>';
         return;
     }
     let html = '<div class="education-main">';
@@ -23,19 +25,25 @@ function renderEducation() {
 function renderUniversityTop(uni) {
     const logoHtml = uni.logo
         ? (
-            '<img class="education-logo-image" src="' + escapeHtml(uni.logo) + '" ' +
-                'alt="' + escapeHtml(uni.logoAlt || uni.name) + '" ' +
+            '<img class="education-logo-image" ' +
+                'src="' + escapeHtml(uni.logo) + '" ' +
+                'alt="' + escapeHtml(uni.logoAlt || uni.name) +
+                '" ' +
                 'onerror="this.style.display=\'none\'">'
         )
         : '';
     const titleHtml = renderLink(uni.name, uni.nameUrl, 'h3');
     const subtitleHtml = uni.subtitle
-        ? '<p class="education-subtitle">' + renderLink(uni.subtitle, uni.subtitleUrl) + '</p>'
+        ? '<p class="education-subtitle">' +
+            renderLink(uni.subtitle, uni.subtitleUrl) +
+            '</p>'
         : '';
     const metaHtml = Array.isArray(uni.meta) && uni.meta.length
         ? '<div class="education-meta">' +
             uni.meta.map(function (item) {
-                return '<span class="education-meta-item">' + escapeHtml(item) + '</span>';
+                return '<span class="education-meta-item">' +
+                    escapeHtml(item) +
+                    '</span>';
             }).join('') +
           '</div>'
         : '';
@@ -44,8 +52,12 @@ function renderUniversityTop(uni) {
             uni.details.map(function (d) {
                 return (
                     '<div class="education-detail">' +
-                        '<span class="education-detail-label">' + escapeHtml(d.label) + '</span>' +
-                        '<span class="education-detail-value">' + renderLink(d.value, d.url) + '</span>' +
+                        '<span class="education-detail-label">' +
+                            escapeHtml(d.label) +
+                            '</span>' +
+                        '<span class="education-detail-value">' +
+                            renderLink(d.value, d.url) +
+                            '</span>' +
                     '</div>'
                 );
             }).join('') +
@@ -69,19 +81,27 @@ function renderCourses(title, courses) {
 
     return (
         '<div class="education-courses">' +
-            '<h3 class="education-courses-title">' + escapeHtml(title) + '</h3>' +
-            '<div class="education-courses-grid">' + cardsHtml + '</div>' +
+            '<h3 class="education-courses-title">' +
+                escapeHtml(title) + '</h3>' +
+            '<div class="education-courses-grid">' +
+                cardsHtml + '</div>' +
         '</div>'
     );
 }
 
 function renderCourse(course) {
-    const nameHtml = '<div class="education-course-name">' + escapeHtml(course.name || '') + '</div>';
+    const nameHtml = '<div class="education-course-name">' +
+        escapeHtml(course.name || '') +
+        '</div>';
     const orgHtml = course.org
-        ? '<span class="education-course-org">' + escapeHtml(course.org) + '</span>'
+        ? '<span class="education-course-org">' +
+            escapeHtml(course.org) +
+            '</span>'
         : '';
     const tagHtml = course.tag
-        ? '<span class="education-course-tag">' + escapeHtml(course.tag) + '</span>'
+        ? '<span class="education-course-tag">' +
+            escapeHtml(course.tag) +
+            '</span>'
         : '';
     const metaHtml = (orgHtml || tagHtml)
         ? '<div class="education-course-meta">' + orgHtml + tagHtml + '</div>'

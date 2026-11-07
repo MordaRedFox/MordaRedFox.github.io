@@ -5,8 +5,11 @@ const educationData = {
         logoAlt: "РТУ МИРЭА",
         name: "РТУ МИРЭА",
         nameUrl: "https://www.mirea.ru/?ysclid=mw4zsjd8qi633726588",
-        subtitle: "Институт кибербезопасности и цифровых технологий (ИКБ) · Москва",
-        subtitleUrl: "https://www.mirea.ru/education/the-institutes-and-faculties/institut-kiberbezopasnosti-i-tsifrovykh-tekhnologiy/about-the-institute/?ysclid=mw4ztar6jd62069234",
+        subtitle: "Институт кибербезопасности и цифровых технологий " +
+            "(ИКБ) · Москва",
+        subtitleUrl: "https://www.mirea.ru/education/the-institutes-" +
+            "and-faculties/institut-kiberbezopasnosti-i-tsifrovykh-" +
+            "tekhnologiy/about-the-institute/?ysclid=mw4ztar6jd62069234",
         meta: [
             "2 курс бакалавриата",
             "2025-2029",

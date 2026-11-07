@@ -1,11 +1,48 @@
 // Данные навыков с иконками/логотипами для каждого навыка
 const skillIcons = {
-    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
-    tool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
-    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+    code: '<svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true">' +
+        '<polyline points="16 18 22 12 16 6"/>' +
+        '<polyline points="8 6 2 12 8 18"/></svg>',
+    tool: '<svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 ' +
+        '1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-' +
+        '7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-' +
+        '6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true">' +
+        '<line x1="18" y1="20" x2="18" y2="10"/>' +
+        '<line x1="12" y1="20" x2="12" y2="4"/>' +
+        '<line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true">' +
+        '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>' +
+        '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' +
+        '</svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="10"/>' +
+        '<line x1="2" y1="12" x2="22" y2="12"/>' +
+        '<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 ' +
+        '0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 ' +
+        '0 0 1 4-10z"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true">' +
+        '<polygon points="12 2 2 7 12 12 22 7 12 2"/>' +
+        '<polyline points="2 17 12 22 22 17"/>' +
+        '<polyline points="2 12 12 17 22 12"/></svg>'
 };
 
 const techLogos = {

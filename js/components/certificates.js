@@ -1,6 +1,7 @@
 // Рендеринг сертификатов
 if (typeof pdfjsLib !== 'undefined') {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'js/vendor/pdfjs/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'js/vendor/pdfjs/pdf.worker.min.js';
 }
 
 function renderCertificates() {
@@ -9,7 +10,9 @@ function renderCertificates() {
     const data = window.certificatesData || {};
     const categoryKeys = Object.keys(data);
     if (categoryKeys.length === 0) {
-        container.innerHTML = "<div class=\"loading-certificates\">Сертификаты пока не загружены</div>";
+        container.innerHTML =
+            '<div class="loading-certificates">' +
+            'Сертификаты пока не загружены</div>';
         return;
     }
     let html = "";
@@ -19,7 +22,9 @@ function renderCertificates() {
         html += `
             <div class="certificate-category collapsed">
                 <div class="certificate-category-header">
-                    <span class="certificate-category-title">${escapeHtml(category)}</span>
+                    <span class="certificate-category-title">` +
+            escapeHtml(category) +
+            `</span>
                     <span class="certificate-category-toggle">▶</span>
                 </div>
                 <div class="certificates-grid-wrapper">
@@ -27,26 +32,39 @@ function renderCertificates() {
         `;
         items.forEach(item => {
             html += `
-                <div class="certificate-card" data-pdf="${escapeHtml(item.file)}">
+                <div class="certificate-card" ` +
+            `data-pdf="${escapeHtml(item.file)}">
                     <div class="certificate-pdf-icon">
-                        <svg class="certificate-pdf-placeholder" viewBox="0 0 24 24" fill="none"
+                        <svg class="certificate-pdf-placeholder" ` +
+            `viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="1.5"
-                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                             stroke-linecap="round" ` +
+            `stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" ` +
+            `rx="2" ry="2"/>
                             <circle cx="8.5" cy="8.5" r="1.5"/>
                             <polyline points="21 15 16 10 5 21"/>
                             <line x1="3" y1="3" x2="21" y2="21"/>
                         </svg>
                     </div>
                     <div class="certificate-content">
-                        <div class="certificate-title">${escapeHtml(item.title)}</div>
-                        <div class="certificate-description">${escapeHtml(item.description)}</div>
+                        <div class="certificate-title">` +
+            escapeHtml(item.title) +
+            `</div>
+                        <div class="certificate-description">` +
+            escapeHtml(item.description) +
+            `</div>
                         <div class="certificate-footer">
-                            <a href="${escapeHtml(item.file)}" target="_blank" class="certificate-link">
-                                <span class="certificate-link-badge" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                         stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <a href="${escapeHtml(item.file)}" ` +
+            `target="_blank" class="certificate-link">
+                                <span class="certificate-link-badge" ` +
+            `aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" ` +
+            `stroke="currentColor"
+                                         stroke-width="2.4" ` +
+            `stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16` +
+            `a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                                         <polyline points="14 2 14 8 20 8"/>
                                     </svg>
                                 </span>
@@ -64,9 +82,11 @@ function renderCertificates() {
         `;
     });
     container.innerHTML = html;
-    document.querySelectorAll(".certificate-category-header").forEach(header => {
-        header.addEventListener("click", () => toggleCategory(header));
-    });
+    document
+        .querySelectorAll(".certificate-category-header")
+        .forEach(header => {
+            header.addEventListener("click", () => toggleCategory(header));
+        });
     document.querySelectorAll(".certificate-pdf-icon").forEach(icon => {
         icon.addEventListener("click", function() {
             const card = this.closest(".certificate-card");
@@ -166,7 +186,8 @@ async function renderPdfPreview(card) {
     const pdfUrl = card.dataset.pdf;
     const iconBox = card.querySelector(".certificate-pdf-icon");
     if (!pdfUrl || !iconBox) return;
-    if (iconBox.dataset.rendered === "true" || iconBox.dataset.rendering === "true")
+    if (iconBox.dataset.rendered === "true" ||
+        iconBox.dataset.rendering === "true")
         return;
     iconBox.dataset.rendering = "true";
     try {

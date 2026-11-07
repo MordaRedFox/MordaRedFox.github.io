@@ -54,11 +54,13 @@ function startSocialCreditParty() {
         const emojiTimeout = setTimeout(() => {
             const emoji = document.createElement("div");
             emoji.className = "floating-emoji";
-            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.textContent =
+                emojis[Math.floor(Math.random() * emojis.length)];
             emoji.style.left = (5 + Math.random() * 85) + "%";
             emoji.style.top = (5 + Math.random() * 80) + "%";
             emoji.style.fontSize = (Math.random() * 32 + 22) + "px";
-            emoji.style.transform = "rotate(" + (Math.random() * 60 - 30) + "deg)";
+            emoji.style.transform =
+                "rotate(" + (Math.random() * 60 - 30) + "deg)";
             partyDiv.appendChild(emoji);
             setTimeout(() => emoji.remove(), 7000);
         }, i * 80);
@@ -95,34 +97,50 @@ function renderAchievements() {
     if (!grid) return;
     const data = window.achievementsData || [];
     if (data.length === 0) {
-        grid.innerHTML = "<div class=\"loading-achievements\">Пока нет достижений :(</div>";
+        grid.innerHTML =
+            '<div class="loading-achievements">' +
+            'Пока нет достижений :(</div>';
         return;
     }
     likesMemory = data.map(item => item.likes || 0);
     const cardsHTML = data.map((item, idx) => {
-        const orientationClass = item.orientation === "portrait" ? "portrait" : "";
+        const orientationClass =
+            item.orientation === "portrait" ? "portrait" : "";
         const likeCount = likesMemory[idx] || 0;
-        const isHidden = idx >= ACHIEVEMENTS_VISIBLE_COUNT ? " is-hidden" : "";
+        const isHidden = idx >= ACHIEVEMENTS_VISIBLE_COUNT
+            ? " is-hidden"
+            : "";
         return `
-            <div class="achievement-card${isHidden}" data-achievement-index="${idx}">
+            <div class="achievement-card${isHidden}" ` +
+            `data-achievement-index="${idx}">
                 <img src="${item.image}" 
                      alt="${escapeHtml(item.title)}" 
                      class="achievement-image ${orientationClass}"
                      data-modal="${item.image}">
                 <div class="achievement-content">
-                    <div class="achievement-title">${escapeHtml(item.title)}</div>
-                    <div class="achievement-description">${escapeHtml(item.description)}</div>
+                    <div class="achievement-title">` +
+            escapeHtml(item.title) +
+            `</div>
+                    <div class="achievement-description">` +
+            escapeHtml(item.description) +
+            `</div>
                     <div class="achievement-footer">
                         <div class="like-button" data-idx="${idx}">
                             <span class="like-badge" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                <svg viewBox="0 0 24 24" fill="none" ` +
+            `stroke="currentColor"
                                      stroke-width="2.2" stroke-linecap="round"
                                      stroke-linejoin="round">
                                     <path d="M7 10v12"/>
-                                    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+                                    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 ` +
+            `1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8` +
+            `a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 ` +
+            `0 0 1 3 3.88Z"/>
                                 </svg>
                             </span>
-                            <span class="like-count" id="likeCount-${idx}">${likeCount}</span>
+                            <span class="like-count" id="likeCount-${idx}">` +
+            likeCount +
+            `</span>
                         </div>
                     </div>
                 </div>
@@ -180,7 +198,7 @@ function updateAchievementsToggleButton() {
     btn.style.display = "";
     if (achievementsExpanded) {
         btn.innerHTML =
-            '<span class="achievements-toggle-icon">−</span>' +
+            '<span class="achievements-toggle-icon">-</span>' +
             '<span class="achievements-toggle-label">Свернуть</span>';
         btn.classList.add("is-expanded");
     } else {
@@ -231,7 +249,8 @@ function alignAchievementCards() {
         if (desc) desc.style.minHeight = "";
     });
     if (window.innerWidth <= 576) return;
-    const visibleCards = document.querySelectorAll(".achievement-card:not(.is-hidden)");
+    const visibleCards = document.querySelectorAll(
+        ".achievement-card:not(.is-hidden)");
     if (!visibleCards.length) return;
     let maxTitleH = 0;
     let maxDescH = 0;
