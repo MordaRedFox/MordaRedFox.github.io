@@ -285,7 +285,7 @@
 }
 
 .project-card h3 {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     margin: 0 0 0.6rem;
     font-weight: 700;
     text-align: left;
@@ -715,7 +715,7 @@
     }
 
     .project-card h3 {
-        font-size: 1.12rem;
+        font-size: 1.15rem;
         margin-bottom: 0.5rem;
     }
 
@@ -830,13 +830,13 @@
     }
 
     .project-card h3 {
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         margin-bottom: 0.45rem;
     }
 
     .project-description {
         margin-bottom: 0.6rem;
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         line-height: 1.5;
         text-align: left !important;
     }
@@ -957,11 +957,11 @@
     }
 
     .project-card h3 {
-        font-size: 0.98rem;
+        font-size: 1rem;
     }
 
     .project-description {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         line-height: 1.45;
     }
 
@@ -1059,7 +1059,7 @@
 
     .project-description {
         margin-bottom: 0.5rem;
-        font-size: 0.66rem;
+        font-size: 0.7rem;
     }
 
     .project-stack-wrap {

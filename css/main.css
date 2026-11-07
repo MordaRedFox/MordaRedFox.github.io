@@ -105,7 +105,7 @@ body {
 }
 
 .about-info h2 {
-    font-size: 2rem;
+    font-size: 1.75rem;
     margin-bottom: 1.25rem;
     color: #0f172a;
     position: relative;
@@ -126,7 +126,7 @@ body {
 .about-info p {
     color: #334155;
     margin-bottom: 1.5rem;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     text-align: justify;
 }
 
@@ -248,7 +248,15 @@ body {
     }
 
     .about-info h2 {
-        font-size: 1.8rem;
+        font-size: 1.65rem;
+    }
+
+    .about-info p {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
     }
 
     .projects-grid {
@@ -292,11 +300,11 @@ body {
     }
 
     .about-info h2 {
-        font-size: 1.7rem;
+        font-size: 1.55rem;
     }
 
     .about-info p {
-        font-size: 0.95rem;
+        font-size: 0.85rem;
     }
 
     .section-title {
@@ -359,7 +367,7 @@ body {
     }
 
     .about-info h2 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
     }
 
     .about-info h2::after {
@@ -369,7 +377,7 @@ body {
     }
 
     .about-info p {
-        font-size: 0.9rem;
+        font-size: 0.82rem;
     }
 
     .section-title {
@@ -451,12 +459,12 @@ body {
     }
 
     .about-info p {
-        font-size: 0.85rem;
+        font-size: 0.78rem;
         margin-bottom: 1rem;
     }
 
     .section-title {
-        font-size: 1.4rem;
+        font-size: 1.45rem;
         margin-bottom: 1.5rem;
         gap: 0.5rem;
     }
@@ -527,16 +535,16 @@ body {
     }
 
     .about-info h2 {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         margin-bottom: 0.75rem;
     }
 
     .about-info p {
-        font-size: 0.8rem;
+        font-size: 0.74rem;
     }
 
     .section-title {
-        font-size: 1.2rem;
+        font-size: 1.3rem;
     }
 
     .section-icon {
@@ -596,7 +604,7 @@ body {
     }
 
     .section-title {
-        font-size: 1rem;
+        font-size: 1.15rem;
         margin-bottom: 1.2rem;
         gap: 0.4rem;
     }

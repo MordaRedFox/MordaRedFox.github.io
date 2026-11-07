@@ -57,7 +57,7 @@
 }
 
 .education-main-info h3 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: #0f172a;
     margin-bottom: 0.35rem;
@@ -105,7 +105,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.5rem;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     line-height: 1.5;
 }
 
@@ -129,7 +129,7 @@
     align-items: center;
     gap: 0.55rem;
     height: 2rem;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: #0f172a;
     margin-bottom: 1.25rem;
@@ -233,11 +233,15 @@
     }
 
     .education-main-info h3 {
-        font-size: 1.4rem;
+        font-size: 1.25rem;
     }
 
     .education-subtitle {
-        font-size: 0.92rem;
+        font-size: 0.9rem;
+    }
+
+    .education-courses-title {
+        font-size: 1.05rem;
     }
 }
 
@@ -258,11 +262,11 @@
     }
 
     .education-main-info h3 {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .education-subtitle {
-        font-size: 0.88rem;
+        font-size: 0.85rem;
     }
 
     .education-meta-item {
@@ -270,7 +274,7 @@
     }
 
     .education-courses-title {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
     .education-courses-grid {
@@ -316,11 +320,11 @@
     }
 
     .education-main-info h3 {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
     }
 
     .education-subtitle {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
     }
 
     .education-meta {
@@ -333,7 +337,7 @@
     }
 
     .education-courses-title {
-        font-size: 1.05rem;
+        font-size: 0.95rem;
         justify-content: center;
     }
 
@@ -369,11 +373,11 @@
     }
 
     .education-main-info h3 {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
     }
 
     .education-subtitle {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         margin-bottom: 0.85rem;
     }
 
@@ -388,7 +392,7 @@
     }
 
     .education-detail {
-        font-size: 0.82rem;
+        font-size: 0.78rem;
         gap: 0.35rem;
     }
 
@@ -397,7 +401,7 @@
     }
 
     .education-courses-title {
-        font-size: 1rem;
+        font-size: 0.9rem;
         margin-bottom: 1rem;
         height: 1.85rem;
     }
@@ -444,11 +448,11 @@
     }
 
     .education-main-info h3 {
-        font-size: 1.05rem;
+        font-size: 1rem;
     }
 
     .education-subtitle {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
     }
 
     .education-meta-item {
@@ -457,7 +461,7 @@
     }
 
     .education-detail {
-        font-size: 0.78rem;
+        font-size: 0.74rem;
     }
 
     .education-courses {
@@ -465,7 +469,7 @@
     }
 
     .education-courses-title {
-        font-size: 0.92rem;
+        font-size: 0.85rem;
         height: 1.7rem;
     }
 
@@ -505,7 +509,7 @@
     }
 
     .education-main-info h3 {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .education-subtitle {
@@ -522,7 +526,7 @@
     }
 
     .education-detail {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
     }
 
     .education-courses {
@@ -530,7 +534,7 @@
     }
 
     .education-courses-title {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         height: 1.55rem;
     }
 
