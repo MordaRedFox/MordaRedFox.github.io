@@ -27,6 +27,30 @@ const certificatesData = {
         },
         {
             file: "media/certificates/science_and_hackathons/" +
+                "mtc_true_tech_champ_2026.pdf",
+            title: "Полуфинал «MTC True Tech Champ 2026»",
+            description: "Принимал участие в полуфинале MTC True Tech " +
+                "Champ 2026 в алгоритмическом треке (спортивное " +
+                "программирование)."
+        },
+        {
+            file: "media/certificates/science_and_hackathons/" +
+                "lct_hackathon_2026.pdf",
+            title: "Участник хакатона «Лидеры цифровой трансформации 2026»",
+            description: "Разработали с командой прикладное решение по " +
+                "кейсу «Сервис моделирования трассировки тепловых сетей " +
+                "для технологического присоединения новых зданий»."
+        },
+        {
+            file: "media/certificates/science_and_hackathons/" +
+                "icpc_2026.pdf",
+            title: "Участник ICPC 2026",
+            description: "Принял с командой участие в международном " +
+                "студенческом чемпионате по программированию " +
+                "(спортивное программирование)."
+        },
+        {
+            file: "media/certificates/science_and_hackathons/" +
                 "personnel_for_space_2_2026.pdf",
             title: "Участник II диктанта «Кадры для космоса», 2026",
             description: "Принимал участие во II Всероссийском диктанте " +

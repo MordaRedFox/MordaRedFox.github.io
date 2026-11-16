@@ -40,6 +40,17 @@ const achievementsData = [
         likes: 9
     },
     {
+        image: "media/achievements/mtc_true_tech_champ_2026.png",
+        title: "Полуфиналист «True Tech Champ 2026»",
+        description: "Дошел до полуфинала в алгоритмическом треке " +
+            "ИТ-чемпионата MTC «True Tech Champ 2026». Трек " +
+            "предполагал решение сложных алгоритмических задач " +
+            "в условиях ограниченного времени и проверку " +
+            "устойчивости навыков спортивного программирования.",
+        orientation: "portrait",
+        likes: 10
+    },
+    {
         image: "media/achievements/ru_code_2025.png",
         title: "Финалист чемпионата «РуКод 2025»",
         description: "Дошел до финала международного чемпионата по " +
