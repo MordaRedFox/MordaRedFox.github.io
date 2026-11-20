@@ -11,7 +11,7 @@ const achievementsData = [
             "перед экспертами. В решении акцент делался на " +
             "практическую пользу для бизнеса.",
         orientation: "portrait",
-        likes: 12
+        likes: 24
     },
     {
         image: "media/achievements/security_digital_universe_2026.png",
@@ -25,6 +25,19 @@ const achievementsData = [
             "визуализацией траектории.",
         orientation: "portrait",
         likes: 15
+    },
+    {
+        image: "media/achievements/digital_economy_and_security.png",
+        title: "Диплом I степени научной конференции, 2026",
+        description: "Победитель IV Ежегодной всероссийской студенческой " +
+            "конференции c международным участием «Цифровая экономика и " +
+            "безопасность: вызовы и перспективы» – 2026. В рамках научной " +
+            "работы на Python разработал ИИ-модель для андеррайтинга " +
+            "страховых компаний. Модель представляет собой многозадачную " +
+            "(многоголовую) полносвязанную нейросеть, предсказывающую " +
+            "ключевые метрики для страховых компаний.",
+        orientation: "portrait",
+        likes: 13
     },
     {
         image: "media/achievements/modern_trends_tech_dev_2026.png",

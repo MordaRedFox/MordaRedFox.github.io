@@ -11,6 +11,14 @@ const certificatesData = {
         },
         {
             file: "media/certificates/science_and_hackathons/" +
+                "digital_economy_and_security_2026.pdf",
+            title: "Диплом I степени научной конференции, 2026",
+            description: "Победитель IV Ежегодной всероссийской " +
+                "студенческой конференции c международным участием " +
+                "«Цифровая экономика и безопасность: вызовы и перспективы»."
+        },
+        {
+            file: "media/certificates/science_and_hackathons/" +
                 "security_digital_universe_2026.pdf",
             title: "Диплом I степени научной конференции, 2026",
             description: "Победитель III Ежегодного международного " +
