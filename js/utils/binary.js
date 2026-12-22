@@ -1,4 +1,6 @@
-// Создает фон из двоичного кода на страницах
+// Двоичный фон с бесконечным параллаксом.
+// Контейнер состоит из двух одинаковых тайлов высотой в экран,
+// сдвиг зацикливается по модулю высоты тайла - фон не заканчивается
 const fixedItems = [
     // Верхний ряд
     { left: 5, top: 2, char: "0", size: 22 },
@@ -129,49 +131,91 @@ const fixedItems = [
     { left: 30, top: 91, char: "0", size: 18 },
     { left: 50, top: 93, char: "1", size: 22 },
     { left: 70, top: 90, char: "0", size: 18 },
-    { left: 90, top: 92, char: "1", size: 20 },
+    { left: 90, top: 92, char: "1", size: 20 }
 ];
 
-function renderItems(containerId, items) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    container.innerHTML = "";
-    items.forEach(item => {
-        const span = document.createElement("span");
-        span.className = "binary-item";
-        span.textContent = item.char;
-        span.style.left = item.left + "%";
-        span.style.top = item.top + "%";
-        span.style.fontSize = item.size + "px";
-        span.style.transform = "translate(-50%, -50%)";
-        container.appendChild(span);
-    });
-}
-
-document.addEventListener("DOMContentLoaded", function() {
-    renderItems("binaryScrollContainer", fixedItems);
-});
-
-const SPEED = 0.15;
-function updateBinaryScroll() {
-    const scrollY = window.scrollY;
-    const translateY = -scrollY * SPEED;
-    const container = document.getElementById("binaryScrollContainer");
-    if (container) {
-        container.style.transform = `translateY(${translateY}px)`;
+(function () {
+    "use strict";
+    const CONTAINER_ID = "binaryScrollContainer";
+    const SPEED = 0.15;
+    const TILE_COUNT = 2;
+    const reduceMotion = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : { matches: false, addEventListener: null };
+    let container = null;
+    let wrapper = null;
+    let tileHeight = 0;
+    let ticking = false;
+    function renderItems() {
+        if (!container) return;
+        const fragment = document.createDocumentFragment();
+        const tileShare = 100 / TILE_COUNT;
+        for (let copy = 0; copy < TILE_COUNT; copy++) {
+            const shift = copy * tileShare;
+            for (let i = 0; i < fixedItems.length; i++) {
+                const item = fixedItems[i];
+                const span = document.createElement("span");
+                span.className = "binary-item";
+                span.textContent = item.char;
+                span.style.left = item.left + "%";
+                span.style.top = (item.top / TILE_COUNT + shift) + "%";
+                span.style.setProperty("--size", item.size + "px");
+                fragment.appendChild(span);
+            }
+        }
+        container.replaceChildren(fragment);
     }
-}
 
-let ticking = false;
-window.addEventListener("scroll", function() {
-    if (!ticking) {
-        window.requestAnimationFrame(function() {
+    function measure() {
+        tileHeight = (wrapper && wrapper.clientHeight) || window.innerHeight || 1;
+    }
+
+    function updateBinaryScroll() {
+        if (!container) return;
+        if (reduceMotion.matches) {
+            container.style.transform = "none";
+            return;
+        }
+        if (!tileHeight) measure();
+        const offset = (window.scrollY * SPEED) % tileHeight;
+        container.style.transform = "translateY(" + (-offset) + "px)";
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
             updateBinaryScroll();
             ticking = false;
         });
-        ticking = true;
     }
-});
 
-window.addEventListener("load", updateBinaryScroll);
-window.addEventListener("resize", updateBinaryScroll);
+    function onResize() {
+        measure();
+        updateBinaryScroll();
+    }
+
+    function init() {
+        container = document.getElementById(CONTAINER_ID);
+        if (!container) return;
+        wrapper = container.parentElement;
+        container.setAttribute("aria-hidden", "true");
+        measure();
+        renderItems();
+        updateBinaryScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onResize, { passive: true });
+        window.addEventListener("load", onResize);
+        if (typeof reduceMotion.addEventListener === "function") {
+            reduceMotion.addEventListener("change", updateBinaryScroll);
+        } else if (typeof reduceMotion.addListener === "function") {
+            reduceMotion.addListener(updateBinaryScroll);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();

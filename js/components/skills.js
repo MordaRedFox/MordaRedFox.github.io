@@ -1,4 +1,4 @@
-// Рендеринг раздела навыков и инструментов
+// Рендеринг раздела навыков
 function renderSkills() {
     const grid = document.getElementById('skillsGrid');
     if (!grid) return;
@@ -11,12 +11,14 @@ function renderSkills() {
         return;
     }
     grid.innerHTML = categories.map(renderSkillCategory).join('');
-    requestAnimationFrame(function () {
-        if (typeof window.alignSkills === 'function') {
-            window.alignSkills();
-        }
-        window.dispatchEvent(new CustomEvent('skillsRendered'));
+    grid.querySelectorAll('.skill-tag-icon').forEach(function (img) {
+        img.addEventListener('error', function () {
+            const chip = img.closest('.skill-tag');
+            if (chip) chip.classList.remove('skill-tag--with-icon');
+            img.remove();
+        });
     });
+    window.dispatchEvent(new CustomEvent('skillsRendered'));
 }
 
 function renderSkillCategory(category) {
@@ -26,7 +28,7 @@ function renderSkillCategory(category) {
     const groupsHtml = groups.map(function (group) {
         const labelHtml = group.name
             ? '<div class="skills-group-label">' +
-                escapeHtml(group.name) + '</div>'
+              escapeHtml(group.name) + '</div>'
             : '';
         const chipsHtml = group.skills.map(renderSkillChip).join('');
         return (
@@ -98,11 +100,8 @@ function renderSkillChip(skill) {
     if (iconCfg.type === 'img') {
         return (
             '<span class="skill-tag skill-tag--with-icon">' +
-                '<img class="skill-tag-icon" src="' +
-                    iconCfg.src +
-                    '" alt="" loading="lazy" ' +
-                    'onerror="this.parentElement.classList.remove(' +
-                    '\'skill-tag--with-icon\');this.remove();">' +
+                '<img class="skill-tag-icon" src="' + escapeHtml(iconCfg.src) +
+                '" alt="" loading="lazy" decoding="async">' +
                 escaped +
             '</span>'
         );
@@ -123,17 +122,6 @@ function renderSkillChip(skill) {
 function renderIcon(name) {
     const icons = (window.skillsData && window.skillsData.icons) || {};
     return icons[name] || icons.code || '';
-}
-
-function escapeHtml(str) {
-    return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        if (m === '"') return '&quot;';
-        if (m === "'") return '&#39;';
-        return m;
-    });
 }
 
 document.addEventListener('DOMContentLoaded', renderSkills);

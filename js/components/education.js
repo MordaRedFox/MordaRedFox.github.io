@@ -20,47 +20,52 @@ function renderEducation() {
     }
     html += '</div>';
     container.innerHTML = html;
+    const logo = container.querySelector('.education-logo-image');
+    if (logo) {
+        logo.addEventListener('error', function () {
+            logo.style.display = 'none';
+        });
+    }
 }
 
 function renderUniversityTop(uni) {
     const logoHtml = uni.logo
         ? (
             '<img class="education-logo-image" ' +
-                'src="' + escapeHtml(uni.logo) + '" ' +
-                'alt="' + escapeHtml(uni.logoAlt || uni.name) +
-                '" ' +
-                'onerror="this.style.display=\'none\'">'
+            'src="' + escapeHtml(uni.logo) + '" ' +
+            'alt="' + escapeHtml(uni.logoAlt || uni.name) + '" ' +
+            'decoding="async">'
         )
         : '';
     const titleHtml = renderLink(uni.name, uni.nameUrl, 'h3');
     const subtitleHtml = uni.subtitle
         ? '<p class="education-subtitle">' +
-            renderLink(uni.subtitle, uni.subtitleUrl) +
-            '</p>'
+          renderLink(uni.subtitle, uni.subtitleUrl) +
+          '</p>'
         : '';
     const metaHtml = Array.isArray(uni.meta) && uni.meta.length
         ? '<div class="education-meta">' +
-            uni.meta.map(function (item) {
-                return '<span class="education-meta-item">' +
-                    escapeHtml(item) +
-                    '</span>';
-            }).join('') +
+          uni.meta.map(function (item) {
+              return '<span class="education-meta-item">' +
+                  escapeHtml(item) +
+                  '</span>';
+          }).join('') +
           '</div>'
         : '';
     const detailsHtml = Array.isArray(uni.details) && uni.details.length
         ? '<div class="education-details">' +
-            uni.details.map(function (d) {
-                return (
-                    '<div class="education-detail">' +
-                        '<span class="education-detail-label">' +
-                            escapeHtml(d.label) +
-                            '</span>' +
-                        '<span class="education-detail-value">' +
-                            renderLink(d.value, d.url) +
-                            '</span>' +
-                    '</div>'
-                );
-            }).join('') +
+          uni.details.map(function (d) {
+              return (
+                  '<div class="education-detail">' +
+                      '<span class="education-detail-label">' +
+                          escapeHtml(d.label) +
+                      '</span>' +
+                      '<span class="education-detail-value">' +
+                          renderLink(d.value, d.url) +
+                      '</span>' +
+                  '</div>'
+              );
+          }).join('') +
           '</div>'
         : '';
     return (
@@ -78,7 +83,6 @@ function renderUniversityTop(uni) {
 
 function renderCourses(title, courses) {
     const cardsHtml = courses.map(renderCourse).join('');
-
     return (
         '<div class="education-courses">' +
             '<h3 class="education-courses-title">' +
@@ -95,13 +99,13 @@ function renderCourse(course) {
         '</div>';
     const orgHtml = course.org
         ? '<span class="education-course-org">' +
-            escapeHtml(course.org) +
-            '</span>'
+          escapeHtml(course.org) +
+          '</span>'
         : '';
     const tagHtml = course.tag
         ? '<span class="education-course-tag">' +
-            escapeHtml(course.tag) +
-            '</span>'
+          escapeHtml(course.tag) +
+          '</span>'
         : '';
     const metaHtml = (orgHtml || tagHtml)
         ? '<div class="education-course-meta">' + orgHtml + tagHtml + '</div>'
@@ -114,23 +118,12 @@ function renderLink(text, url, tag) {
     let inner = safeText;
     if (url) {
         inner = '<a class="text-link" href="' + escapeHtml(url) + '" ' +
-                'target="_blank" rel="noopener noreferrer">' + safeText + '</a>';
+            'target="_blank" rel="noopener noreferrer">' + safeText + '</a>';
     }
     if (tag) {
         return '<' + tag + '>' + inner + '</' + tag + '>';
     }
     return inner;
-}
-
-function escapeHtml(str) {
-    return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        if (m === '"') return '&quot;';
-        if (m === "'") return '&#39;';
-        return m;
-    });
 }
 
 document.addEventListener('DOMContentLoaded', renderEducation);
