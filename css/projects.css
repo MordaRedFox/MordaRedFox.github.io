@@ -43,9 +43,9 @@
     border-radius: 1.5rem;
     padding: 1.5rem 1.75rem;
     transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1),
-                box-shadow 0.35s ease,
-                border-color 0.35s ease,
-                background-color 0.35s ease;
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease;
     box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(20, 184, 166, 0.2);
     display: flex;
@@ -66,8 +66,8 @@
         0 0 0 var(--tl-dot-ring) #ffffff,
         0 0 0 calc(var(--tl-dot-ring) + 2px) rgba(20, 184, 166, 0.35);
     transition: transform 0.3s ease,
-                background-color 0.3s ease,
-                box-shadow 0.3s ease;
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
     pointer-events: none;
     z-index: 2;
 }
@@ -115,69 +115,26 @@
     z-index: 1;
 }
 
-.project-card--python {
-    --stripe-color: #FFD43B;
-}
-
-.project-card--cpp {
-    --stripe-color: #00599C;
-}
-
-.project-card--csharp {
-    --stripe-color: #68217A;
-}
-
-.project-card--java {
-    --stripe-color: #E76F00;
-}
-
-.project-card--javascript {
-    --stripe-color: #F7DF1E;
-}
-
-.project-card--go {
-    --stripe-color: #00ADD8;
-}
-
-.project-card--sql {
-    --stripe-color: #CC2927;
-}
+.project-card--python { --stripe-color: #FFD43B; }
+.project-card--cpp { --stripe-color: #00599C; }
+.project-card--csharp { --stripe-color: #68217A; }
+.project-card--java { --stripe-color: #E76F00; }
+.project-card--javascript { --stripe-color: #F7DF1E; }
+.project-card--go { --stripe-color: #00ADD8; }
+.project-card--sql { --stripe-color: #CC2927; }
 
 .project-card.is-hidden {
     display: none;
 }
 
-.project-card:nth-child(1) {
-    animation-delay: 0.05s;
-}
-
-.project-card:nth-child(2) {
-    animation-delay: 0.10s;
-}
-
-.project-card:nth-child(3) {
-    animation-delay: 0.15s;
-}
-
-.project-card:nth-child(4) {
-    animation-delay: 0.20s;
-}
-
-.project-card:nth-child(5) {
-    animation-delay: 0.25s;
-}
-
-.project-card:nth-child(6) {
-    animation-delay: 0.30s;
-}
-
-.project-card:nth-child(7) {
-    animation-delay: 0.35s;
-}
-
-.project-card:nth-child(8) {
-    animation-delay: 0.40s;
-}
+.project-card:nth-child(1) { animation-delay: 0.05s; }
+.project-card:nth-child(2) { animation-delay: 0.10s; }
+.project-card:nth-child(3) { animation-delay: 0.15s; }
+.project-card:nth-child(4) { animation-delay: 0.20s; }
+.project-card:nth-child(5) { animation-delay: 0.25s; }
+.project-card:nth-child(6) { animation-delay: 0.30s; }
+.project-card:nth-child(7) { animation-delay: 0.35s; }
+.project-card:nth-child(8) { animation-delay: 0.40s; }
 
 @keyframes timelineSlideIn {
     from {
@@ -298,7 +255,7 @@
     -webkit-background-clip: text;
     color: transparent;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: background 0.2s ease;
 }
 
 .project-card h3 a:hover {
@@ -388,7 +345,9 @@
     text-decoration: none;
     font-weight: 600;
     font-size: 0.85rem;
-    transition: all 0.3s;
+    transition: background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .project-link a:hover {
@@ -455,10 +414,10 @@
         0 0 0 4px #ffffff,
         0 4px 14px -4px rgba(20, 184, 166, 0.4);
     transition: background-color 0.3s ease,
-                color 0.3s ease,
-                border-color 0.3s ease,
-                transform 0.25s ease,
-                box-shadow 0.3s ease;
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.25s ease,
+        box-shadow 0.3s ease;
     z-index: 2;
     pointer-events: none;
 }
@@ -524,34 +483,12 @@
         --tl-dot-ring: 3px;
         --tl-gap: 1.5rem;
     }
-
-    .project-card {
-        --tl-dot-top: 1.75rem;
-
-        padding: 1.3rem 1.5rem;
-    }
-
-    .project-card h3 {
-        font-size: 1.25rem;
-    }
-
-    .project-description {
-        font-size: 0.9rem;
-    }
-
-    .project-stack-label {
-        font-size: 0.9rem;
-    }
-
-    .project-stack-tag {
-        font-size: 0.68rem;
-    }
-
-    .project-link a {
-        font-size: 0.82rem;
-        padding: 0.35rem 0.9rem;
-    }
-
+    .project-card { --tl-dot-top: 1.75rem; padding: 1.3rem 1.5rem; }
+    .project-card h3 { font-size: 1.25rem; }
+    .project-description { font-size: 0.9rem; }
+    .project-stack-label { font-size: 0.9rem; }
+    .project-stack-tag { font-size: 0.68rem; }
+    .project-link a { font-size: 0.82rem; padding: 0.35rem 0.9rem; }
     .project-card::after {
         -webkit-mask-image: repeating-linear-gradient(
             -45deg,
@@ -565,10 +502,7 @@
         );
         opacity: 0.15;
     }
-
-    .project-card:hover::after {
-        opacity: 0.21;
-    }
+    .project-card:hover::after { opacity: 0.21; }
 }
 
 @media (max-width: 992px) {
@@ -579,79 +513,32 @@
         --tl-dot-ring: 3px;
         --tl-gap: 1.4rem;
     }
-
     .project-card {
         --tl-dot-top: 1.6rem;
         padding: 1.2rem 1.3rem;
         border-radius: 1.3rem;
     }
-
-    .project-card:hover {
-        transform: translateY(-3px);
-    }
-
-    .project-header {
-        gap: 0.6rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .project-category {
-        font-size: 0.64rem;
-        padding: 0.28rem 0.65rem;
-    }
-
+    .project-card:hover { transform: translateY(-3px); }
+    .project-header { gap: 0.6rem; margin-bottom: 0.75rem; }
+    .project-category { font-size: 0.64rem; padding: 0.28rem 0.65rem; }
     .lang-badge {
         gap: 0.45rem;
         padding: 0.26rem 0.75rem 0.26rem 0.34rem;
         font-size: 0.75rem;
     }
-
-    .lang-badge__logo {
-        width: 1.4rem;
-        height: 1.4rem;
-    }
-
-    .project-card h3 {
-        font-size: 1.2rem;
-        margin-bottom: 0.55rem;
-    }
-
-    .project-description {
-        font-size: 0.85rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .project-stack-label {
-        font-size: 0.85rem;
-    }
-
-    .project-stack-tag {
-        font-size: 0.66rem;
-        padding: 0.16rem 0.55rem;
-    }
-
-    .project-meta {
-        margin-top: 0.35rem;
-        padding-top: 0.75rem;
-    }
-
-    .project-link a {
-        font-size: 0.78rem;
-        padding: 0.32rem 0.85rem;
-    }
-
+    .lang-badge__logo { width: 1.4rem; height: 1.4rem; }
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 0.55rem; }
+    .project-description { font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .project-stack-label { font-size: 0.85rem; }
+    .project-stack-tag { font-size: 0.66rem; padding: 0.16rem 0.55rem; }
+    .project-meta { margin-top: 0.35rem; padding-top: 0.75rem; }
+    .project-link a { font-size: 0.78rem; padding: 0.32rem 0.85rem; }
     .projects-grid > .projects-toggle {
         padding: 0.55rem 1rem 0.55rem 1.5rem;
         min-height: 2.4rem;
         font-size: 0.88rem;
     }
-
-    .projects-toggle-icon {
-        width: 2.1rem;
-        height: 2.1rem;
-        font-size: 0.74rem;
-    }
-
+    .projects-toggle-icon { width: 2.1rem; height: 2.1rem; font-size: 0.74rem; }
     .project-card::after {
         -webkit-mask-image: repeating-linear-gradient(
             -45deg,
@@ -665,10 +552,7 @@
         );
         opacity: 0.14;
     }
-
-    .project-card:hover::after {
-        opacity: 0.20;
-    }
+    .project-card:hover::after { opacity: 0.20; }
 }
 
 @media (max-width: 768px) {
@@ -679,90 +563,42 @@
         --tl-dot-ring: 3px;
         --tl-gap: 1.25rem;
     }
-
     .project-card {
         --tl-dot-top: 1.4rem;
         padding: 1rem 1.1rem;
         border-radius: 1.2rem;
     }
-
-    .project-header {
-        gap: 0.5rem;
-        margin-bottom: 0.7rem;
-    }
-
+    .project-header { gap: 0.5rem; margin-bottom: 0.7rem; }
     .project-category {
         padding: 0.25rem 0.6rem;
         font-size: 0.62rem;
         letter-spacing: 0.05em;
     }
-
     .project-category::before {
         width: 5px;
         height: 5px;
         box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.15);
     }
-
     .lang-badge {
         gap: 0.4rem;
         padding: 0.24rem 0.7rem 0.24rem 0.3rem;
         font-size: 0.72rem;
     }
-
-    .lang-badge__logo {
-        width: 1.3rem;
-        height: 1.3rem;
-    }
-
-    .project-card h3 {
-        font-size: 1.15rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .project-description {
-        font-size: 0.82rem;
-        line-height: 1.55;
-    }
-
-    .project-stack-wrap {
-        gap: 0.3rem;
-        margin-bottom: 0.45rem;
-    }
-
-    .project-stack-label {
-        font-size: 0.82rem;
-    }
-
-    .project-stack {
-        gap: 0.3rem;
-    }
-
-    .project-stack-tag {
-        font-size: 0.62rem;
-        padding: 0.14rem 0.5rem;
-    }
-
-    .project-meta {
-        padding-top: 0.65rem;
-    }
-
-    .project-link a {
-        font-size: 0.75rem;
-        padding: 0.28rem 0.75rem;
-    }
-
+    .lang-badge__logo { width: 1.3rem; height: 1.3rem; }
+    .project-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .project-description { font-size: 0.82rem; line-height: 1.55; }
+    .project-stack-wrap { gap: 0.3rem; margin-bottom: 0.45rem; }
+    .project-stack-label { font-size: 0.82rem; }
+    .project-stack { gap: 0.3rem; }
+    .project-stack-tag { font-size: 0.62rem; padding: 0.14rem 0.5rem; }
+    .project-meta { padding-top: 0.65rem; }
+    .project-link a { font-size: 0.75rem; padding: 0.28rem 0.75rem; }
     .projects-grid > .projects-toggle {
         padding: 0.5rem 0.95rem 0.5rem 1.4rem;
         min-height: 2.3rem;
         font-size: 0.85rem;
     }
-
-    .projects-toggle-icon {
-        width: 2rem;
-        height: 2rem;
-        font-size: 0.72rem;
-    }
-
+    .projects-toggle-icon { width: 2rem; height: 2rem; font-size: 0.72rem; }
     .project-card::after {
         -webkit-mask-image: repeating-linear-gradient(
             -45deg,
@@ -776,17 +612,8 @@
         );
         opacity: 0.13;
     }
-
-    .project-card:hover::after {
-        opacity: 0.19;
-    }
-
-    .loading,
-    .error-message,
-    .no-projects {
-        padding: 1.5rem;
-        font-size: 0.9rem;
-    }
+    .project-card:hover::after { opacity: 0.19; }
+    .loading, .error-message, .no-projects { padding: 1.5rem; font-size: 0.9rem; }
 }
 
 @media (max-width: 576px) {
@@ -797,85 +624,39 @@
         --tl-dot-ring: 2px;
         --tl-gap: 1.1rem;
     }
-
     .project-card {
         --tl-dot-top: 1.25rem;
         padding: 0.9rem 1rem;
         border-radius: 1rem;
     }
-
-    .project-card:hover {
-        transform: translateY(-3px);
-    }
-
-    .project-header {
-        gap: 0.45rem;
-        margin-bottom: 0.6rem;
-    }
-
-    .project-category {
-        padding: 0.22rem 0.55rem;
-        font-size: 0.58rem;
-    }
-
+    .project-card:hover { transform: translateY(-3px); }
+    .project-header { gap: 0.45rem; margin-bottom: 0.6rem; }
+    .project-category { padding: 0.22rem 0.55rem; font-size: 0.58rem; }
     .lang-badge {
         gap: 0.4rem;
         padding: 0.2rem 0.65rem 0.2rem 0.28rem;
         font-size: 0.68rem;
     }
-
-    .lang-badge__logo {
-        width: 1.2rem;
-        height: 1.2rem;
-    }
-
-    .project-card h3 {
-        font-size: 1.1rem;
-        margin-bottom: 0.45rem;
-    }
-
+    .lang-badge__logo { width: 1.2rem; height: 1.2rem; }
+    .project-card h3 { font-size: 1.1rem; margin-bottom: 0.45rem; }
     .project-description {
         margin-bottom: 0.6rem;
         font-size: 0.78rem;
         line-height: 1.5;
         text-align: left !important;
     }
-
-    .project-stack-wrap {
-        gap: 0.25rem;
-        margin-bottom: 0.35rem;
-    }
-
-    .project-stack-label {
-        font-size: 0.76rem;
-    }
-
-    .project-stack {
-        gap: 0.25rem;
-    }
-
-    .project-stack-tag {
-        font-size: 0.58rem;
-        padding: 0.12rem 0.45rem;
-    }
-
-    .project-meta {
-        margin-top: 0.3rem;
-        padding-top: 0.55rem;
-    }
-
-    .project-link a {
-        font-size: 0.72rem;
-        padding: 0.25rem 0.7rem;
-    }
-
+    .project-stack-wrap { gap: 0.25rem; margin-bottom: 0.35rem; }
+    .project-stack-label { font-size: 0.76rem; }
+    .project-stack { gap: 0.25rem; }
+    .project-stack-tag { font-size: 0.58rem; padding: 0.12rem 0.45rem; }
+    .project-meta { margin-top: 0.3rem; padding-top: 0.55rem; }
+    .project-link a { font-size: 0.72rem; padding: 0.25rem 0.7rem; }
     .projects-grid > .projects-toggle {
         padding: 0.45rem 0.9rem 0.45rem 1.3rem;
         min-height: 2.15rem;
         gap: 0.35rem;
         font-size: 0.8rem;
     }
-
     .projects-toggle-icon {
         width: 1.85rem;
         height: 1.85rem;
@@ -885,13 +666,11 @@
             0 0 0 3px #ffffff,
             0 3px 10px -3px rgba(20, 184, 166, 0.4);
     }
-
     .projects-grid > .projects-toggle:hover .projects-toggle-icon {
         box-shadow:
             0 0 0 3px #ffffff,
             0 6px 16px -6px rgba(20, 184, 166, 0.5);
     }
-
     .project-card::after {
         -webkit-mask-image: repeating-linear-gradient(
             -45deg,
@@ -905,14 +684,8 @@
         );
         opacity: 0.12;
     }
-
-    .project-card:hover::after {
-        opacity: 0.18;
-    }
-
-    .loading,
-    .error-message,
-    .no-projects {
+    .project-card:hover::after { opacity: 0.18; }
+    .loading, .error-message, .no-projects {
         padding: 1.2rem;
         font-size: 0.85rem;
         border-radius: 1rem;
@@ -927,70 +700,34 @@
         --tl-dot-ring: 2px;
         --tl-gap: 1rem;
     }
-
     .project-card {
         --tl-dot-top: 1.1rem;
         padding: 0.75rem 0.85rem;
         border-radius: 0.9rem;
     }
-
-    .project-header {
-        gap: 0.4rem;
-        margin-bottom: 0.5rem;
-    }
-
+    .project-header { gap: 0.4rem; margin-bottom: 0.5rem; }
     .project-category {
         padding: 0.2rem 0.5rem;
         font-size: 0.54rem;
         letter-spacing: 0.04em;
     }
-
     .lang-badge {
         gap: 0.35rem;
         padding: 0.18rem 0.6rem 0.18rem 0.24rem;
         font-size: 0.64rem;
     }
-
-    .lang-badge__logo {
-        width: 1.1rem;
-        height: 1.1rem;
-    }
-
-    .project-card h3 {
-        font-size: 1rem;
-    }
-
-    .project-description {
-        font-size: 0.74rem;
-        line-height: 1.45;
-    }
-
-    .project-stack-label {
-        font-size: 0.72rem;
-    }
-
-    .project-stack-tag {
-        font-size: 0.54rem;
-        padding: 0.1rem 0.4rem;
-    }
-
-    .project-link a {
-        font-size: 0.68rem;
-        padding: 0.22rem 0.6rem;
-    }
-
+    .lang-badge__logo { width: 1.1rem; height: 1.1rem; }
+    .project-card h3 { font-size: 1rem; }
+    .project-description { font-size: 0.74rem; line-height: 1.45; }
+    .project-stack-label { font-size: 0.72rem; }
+    .project-stack-tag { font-size: 0.54rem; padding: 0.1rem 0.4rem; }
+    .project-link a { font-size: 0.68rem; padding: 0.22rem 0.6rem; }
     .projects-grid > .projects-toggle {
         padding: 0.4rem 0.85rem 0.4rem 1.2rem;
         min-height: 2rem;
         font-size: 0.75rem;
     }
-
-    .projects-toggle-icon {
-        width: 1.7rem;
-        height: 1.7rem;
-        font-size: 0.64rem;
-    }
-
+    .projects-toggle-icon { width: 1.7rem; height: 1.7rem; font-size: 0.64rem; }
     .project-card::after {
         -webkit-mask-image: repeating-linear-gradient(
             -45deg,
@@ -1004,10 +741,7 @@
         );
         opacity: 0.11;
     }
-
-    .project-card:hover::after {
-        opacity: 0.17;
-    }
+    .project-card:hover::after { opacity: 0.17; }
 }
 
 @media (max-width: 360px) {
@@ -1018,84 +752,37 @@
         --tl-dot-ring: 2px;
         --tl-gap: 0.9rem;
     }
-
     .project-card {
         --tl-dot-top: 0.95rem;
         padding: 0.6rem 0.7rem;
         border-radius: 0.8rem;
     }
-
-    .project-header {
-        gap: 0.35rem;
-        margin-bottom: 0.45rem;
-    }
-
+    .project-header { gap: 0.35rem; margin-bottom: 0.45rem; }
     .project-category {
         padding: 0.18rem 0.45rem;
         font-size: 0.5rem;
         letter-spacing: 0.03em;
     }
-
-    .project-category::before {
-        width: 4px;
-        height: 4px;
-    }
-
+    .project-category::before { width: 4px; height: 4px; }
     .lang-badge {
         gap: 0.3rem;
         padding: 0.15rem 0.5rem 0.15rem 0.22rem;
         font-size: 0.6rem;
     }
-
-    .lang-badge__logo {
-        width: 1rem;
-        height: 1rem;
-    }
-
-    .project-card h3 {
-        font-size: 0.9rem;
-        margin-bottom: 0.35rem;
-    }
-
-    .project-description {
-        margin-bottom: 0.5rem;
-        font-size: 0.7rem;
-    }
-
-    .project-stack-wrap {
-        gap: 0.2rem;
-        margin-bottom: 0.3rem;
-    }
-
-    .project-stack-label {
-        font-size: 0.66rem;
-    }
-
-    .project-stack {
-        gap: 0.2rem;
-    }
-
-    .project-stack-tag {
-        font-size: 0.5rem;
-        padding: 0.08rem 0.35rem;
-    }
-
-    .project-meta {
-        gap: 0.3rem;
-        padding-top: 0.45rem;
-    }
-
-    .project-link a {
-        font-size: 0.62rem;
-        padding: 0.18rem 0.5rem;
-    }
-
+    .lang-badge__logo { width: 1rem; height: 1rem; }
+    .project-card h3 { font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .project-description { margin-bottom: 0.5rem; font-size: 0.7rem; }
+    .project-stack-wrap { gap: 0.2rem; margin-bottom: 0.3rem; }
+    .project-stack-label { font-size: 0.66rem; }
+    .project-stack { gap: 0.2rem; }
+    .project-stack-tag { font-size: 0.5rem; padding: 0.08rem 0.35rem; }
+    .project-meta { gap: 0.3rem; padding-top: 0.45rem; }
+    .project-link a { font-size: 0.62rem; padding: 0.18rem 0.5rem; }
     .projects-grid > .projects-toggle {
         padding: 0.35rem 0.75rem 0.35rem 1.1rem;
         min-height: 1.85rem;
         font-size: 0.7rem;
     }
-
     .projects-toggle-icon {
         width: 1.55rem;
         height: 1.55rem;
@@ -1104,13 +791,11 @@
             0 0 0 2px #ffffff,
             0 2px 8px -2px rgba(20, 184, 166, 0.4);
     }
-
     .projects-grid > .projects-toggle:hover .projects-toggle-icon {
         box-shadow:
             0 0 0 2px #ffffff,
             0 4px 12px -4px rgba(20, 184, 166, 0.5);
     }
-
     .project-card::after {
         -webkit-mask-image: repeating-linear-gradient(
             -45deg,
@@ -1124,15 +809,6 @@
         );
         opacity: 0.10;
     }
-
-    .project-card:hover::after {
-        opacity: 0.16;
-    }
-
-    .loading,
-    .error-message,
-    .no-projects {
-        padding: 1rem;
-        font-size: 0.75rem;
-    }
+    .project-card:hover::after { opacity: 0.16; }
+    .loading, .error-message, .no-projects { padding: 1rem; font-size: 0.75rem; }
 }
