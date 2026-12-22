@@ -1,0 +1,171 @@
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2.5rem;
+    background: var(--scrim);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: modalFade 0.25s ease-out;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+}
+
+.modal-content {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 10rem);
+    object-fit: contain;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+    animation: modalZoom 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    transition: opacity 0.2s ease;
+}
+
+.modal-caption {
+    max-width: 62ch;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease,
+        transform 0.25s ease, border-color 0.25s ease;
+}
+
+.modal-close svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    display: block;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.modal-close:hover {
+    background: var(--teal);
+    border-color: transparent;
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+.modal-close:focus-visible {
+    outline-color: var(--blue-light);
+}
+
+.modal-spinner {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.22);
+    border-top-color: var(--teal);
+    animation: modalSpin 0.8s linear infinite;
+    display: none;
+}
+
+.modal.is-loading .modal-spinner {
+    display: block;
+}
+
+.modal.is-loading .modal-content {
+    opacity: 0;
+}
+
+.modal.is-loading .modal-caption {
+    opacity: 0.6;
+}
+
+@keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes modalSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 992px) {
+    .modal { padding: 2.5rem 1.75rem; }
+    .modal-content { max-height: calc(100vh - 9rem); border-radius: 0.85rem; }
+    .modal-caption { font-size: 0.9rem; }
+    .modal-close { top: 1rem; right: 1.1rem; width: 2.5rem; height: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+    .modal { padding: 2.25rem 1rem; }
+    .modal-content { max-height: calc(100vh - 8rem); border-radius: 0.75rem; }
+    .modal-caption { font-size: 0.85rem; }
+    .modal-close { top: 0.75rem; right: 0.85rem; width: 2.35rem; height: 2.35rem; }
+    .modal-close svg { width: 1.15rem; height: 1.15rem; }
+}
+
+@media (max-width: 576px) {
+    .modal { padding: 2rem 0.7rem; }
+    .modal-content { max-height: calc(100vh - 7.5rem); border-radius: 0.6rem; }
+    .modal-caption { font-size: 0.8rem; }
+    .modal-figure { gap: 0.75rem; }
+    .modal-close { top: 0.6rem; right: 0.6rem; width: 2.2rem; height: 2.2rem; }
+    .modal-spinner { width: 2.5rem; height: 2.5rem; }
+}
+
+@media (max-width: 480px) {
+    .modal { padding: 1.75rem 0.5rem; }
+    .modal-content { max-height: calc(100vh - 6.5rem); }
+    .modal-caption { font-size: 0.75rem; }
+    .modal-close { width: 2rem; height: 2rem; }
+    .modal-close svg { width: 1rem; height: 1rem; }
+}
+
+@media (max-width: 360px) {
+    .modal { padding: 1.5rem 0.4rem; }
+    .modal-content { max-height: calc(100vh - 6rem); border-radius: 0.5rem; }
+    .modal-caption { font-size: 0.7rem; }
+}

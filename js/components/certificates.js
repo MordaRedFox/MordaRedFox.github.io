@@ -16,84 +16,80 @@ function renderCertificates() {
         return;
     }
     let html = "";
-    categoryKeys.forEach(category => {
+
+    categoryKeys.forEach(function (category, catIdx) {
         const items = data[category];
         if (!items || items.length === 0) return;
-        html += `
-            <div class="certificate-category collapsed">
-                <div class="certificate-category-header">
-                    <span class="certificate-category-title">` +
-            escapeHtml(category) +
-            `</span>
-                    <span class="certificate-category-toggle">▶</span>
-                </div>
-                <div class="certificates-grid-wrapper">
-                    <div class="certificates-grid">
-        `;
-        items.forEach(item => {
-            html += `
-                <div class="certificate-card" ` +
-            `data-pdf="${escapeHtml(item.file)}">
-                    <div class="certificate-pdf-icon">
-                        <svg class="certificate-pdf-placeholder" ` +
-            `viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.5"
-                             stroke-linecap="round" ` +
-            `stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" ` +
-            `rx="2" ry="2"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <polyline points="21 15 16 10 5 21"/>
-                            <line x1="3" y1="3" x2="21" y2="21"/>
-                        </svg>
-                    </div>
-                    <div class="certificate-content">
-                        <div class="certificate-title">` +
-            escapeHtml(item.title) +
-            `</div>
-                        <div class="certificate-description">` +
-            escapeHtml(item.description) +
-            `</div>
-                        <div class="certificate-footer">
-                            <a href="${escapeHtml(item.file)}" ` +
-            `target="_blank" class="certificate-link">
-                                <span class="certificate-link-badge" ` +
-            `aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" ` +
-            `stroke="currentColor"
-                                         stroke-width="2.4" ` +
-            `stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16` +
-            `a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                        <polyline points="14 2 14 8 20 8"/>
-                                    </svg>
-                                </span>
-                                <span>Открыть PDF</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            `;
+        const panelId = "certPanel-" + catIdx;
+        html +=
+            '<section class="certificate-category collapsed">' +
+                '<button type="button" class="certificate-category-header"' +
+                ' aria-expanded="false" aria-controls="' + panelId + '">' +
+                    '<span class="certificate-category-title">' +
+                        escapeHtml(category) + '</span>' +
+                    '<span class="certificate-category-toggle"' +
+                    ' aria-hidden="true">▶</span>' +
+                '</button>' +
+                '<div class="certificates-grid-wrapper" id="' + panelId + '">' +
+                    '<div class="certificates-grid">';
+        items.forEach(function (item) {
+            const safeFile = escapeHtml(item.file);
+            const safeTitle = escapeHtml(item.title);
+            html +=
+                '<article class="certificate-card" data-pdf="' + safeFile + '">' +
+                    '<button type="button" class="certificate-pdf-icon"' +
+                    ' aria-label="Открыть PDF: ' + safeTitle + '">' +
+                        '<svg class="certificate-pdf-placeholder"' +
+                        ' viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+                        ' stroke-width="1.5" stroke-linecap="round"' +
+                        ' stroke-linejoin="round" aria-hidden="true">' +
+                            '<rect x="3" y="3" width="18" height="18"' +
+                            ' rx="2" ry="2"/>' +
+                            '<circle cx="8.5" cy="8.5" r="1.5"/>' +
+                            '<polyline points="21 15 16 10 5 21"/>' +
+                            '<line x1="3" y1="3" x2="21" y2="21"/>' +
+                        '</svg>' +
+                    '</button>' +
+                    '<div class="certificate-content">' +
+                        '<h3 class="certificate-title">' + safeTitle + '</h3>' +
+                        '<p class="certificate-description">' +
+                            escapeHtml(item.description) + '</p>' +
+                        '<div class="certificate-footer">' +
+                            '<a href="' + safeFile + '" target="_blank"' +
+                            ' rel="noopener noreferrer" class="certificate-link">' +
+                                '<span class="certificate-link-badge"' +
+                                ' aria-hidden="true">' +
+                                    '<svg viewBox="0 0 24 24" fill="none"' +
+                                    ' stroke="currentColor" stroke-width="2.4"' +
+                                    ' stroke-linecap="round"' +
+                                    ' stroke-linejoin="round">' +
+                                        '<path d="M14 2H6a2 2 0 0 0-2 2v16' +
+                                        ' a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+                                        '<polyline points="14 2 14 8 20 8"/>' +
+                                    '</svg>' +
+                                '</span>' +
+                                '<span>Открыть PDF</span>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' +
+                '</article>';
         });
-        html += `
-                    </div>
-                </div>
-            </div>
-        `;
+        html += '</div></div></section>';
     });
     container.innerHTML = html;
-    document
-        .querySelectorAll(".certificate-category-header")
-        .forEach(header => {
-            header.addEventListener("click", () => toggleCategory(header));
-        });
-    document.querySelectorAll(".certificate-pdf-icon").forEach(icon => {
-        icon.addEventListener("click", function() {
-            const card = this.closest(".certificate-card");
+    container.addEventListener("click", function (e) {
+        const header = e.target.closest(".certificate-category-header");
+        if (header && container.contains(header)) {
+            toggleCategory(header);
+            return;
+        }
+        const icon = e.target.closest(".certificate-pdf-icon");
+        if (icon && container.contains(icon)) {
+            const card = icon.closest(".certificate-card");
             if (!card) return;
             const pdfUrl = card.dataset.pdf;
-            if (pdfUrl) window.open(pdfUrl, "_blank");
-        });
+            if (pdfUrl) window.open(pdfUrl, "_blank", "noopener");
+        }
     });
     requestAnimationFrame(alignCertificateCards);
     if (document.fonts && document.fonts.ready) {
@@ -110,12 +106,13 @@ function toggleCategory(header) {
     const isOpen = category.classList.contains("open");
     if (isOpen) {
         wrapper.style.maxHeight = wrapper.scrollHeight + "px";
-        wrapper.offsetHeight;
+        void wrapper.offsetHeight;
         category.classList.remove("open");
         category.classList.add("collapsed");
+        header.setAttribute("aria-expanded", "false");
         if (toggle) toggle.textContent = "▶";
         wrapper.style.maxHeight = "0";
-        setTimeout(() => {
+        setTimeout(function () {
             if (!category.classList.contains("open")) {
                 wrapper.style.maxHeight = "";
             }
@@ -126,19 +123,20 @@ function toggleCategory(header) {
         category.classList.add("open");
         category.classList.remove("collapsed");
         wrapper.style.maxHeight = "none";
-        wrapper.offsetHeight;
+        void wrapper.offsetHeight;
         const fullHeight = wrapper.offsetHeight;
         category.classList.remove("open");
         category.classList.add("collapsed");
         wrapper.style.maxHeight = "";
-        wrapper.offsetHeight;
+        void wrapper.offsetHeight;
         wrapper.style.transition = savedTransition;
         category.classList.add("open");
         category.classList.remove("collapsed");
-        wrapper.offsetHeight;
+        header.setAttribute("aria-expanded", "true");
+        void wrapper.offsetHeight;
         wrapper.style.maxHeight = fullHeight + "px";
         if (toggle) toggle.textContent = "▼";
-        setTimeout(() => {
+        setTimeout(function () {
             if (category.classList.contains("open")) {
                 wrapper.style.maxHeight = "none";
             }
@@ -150,7 +148,7 @@ function toggleCategory(header) {
 function alignCertificateCards() {
     const cards = document.querySelectorAll(".certificate-card");
     if (!cards.length) return;
-    cards.forEach(card => {
+    cards.forEach(function (card) {
         const title = card.querySelector(".certificate-title");
         const desc = card.querySelector(".certificate-description");
         if (title) title.style.minHeight = "";
@@ -159,13 +157,13 @@ function alignCertificateCards() {
     if (window.innerWidth <= 576) return;
     let maxTitleH = 0;
     let maxDescH = 0;
-    cards.forEach(card => {
+    cards.forEach(function (card) {
         const title = card.querySelector(".certificate-title");
         const desc = card.querySelector(".certificate-description");
         if (title) maxTitleH = Math.max(maxTitleH, title.offsetHeight);
         if (desc) maxDescH = Math.max(maxDescH, desc.offsetHeight);
     });
-    cards.forEach(card => {
+    cards.forEach(function (card) {
         const title = card.querySelector(".certificate-title");
         const desc = card.querySelector(".certificate-description");
         if (title) title.style.minHeight = maxTitleH + "px";
@@ -175,7 +173,7 @@ function alignCertificateCards() {
 
 function renderPreviewsInCategory(category) {
     if (!category) return;
-    category.querySelectorAll(".certificate-card").forEach(card => {
+    category.querySelectorAll(".certificate-card").forEach(function (card) {
         renderPdfPreview(card);
     });
 }
@@ -187,8 +185,9 @@ async function renderPdfPreview(card) {
     const iconBox = card.querySelector(".certificate-pdf-icon");
     if (!pdfUrl || !iconBox) return;
     if (iconBox.dataset.rendered === "true" ||
-        iconBox.dataset.rendering === "true")
+        iconBox.dataset.rendering === "true") {
         return;
+    }
     iconBox.dataset.rendering = "true";
     try {
         const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
@@ -203,8 +202,7 @@ async function renderPdfPreview(card) {
             canvasContext: canvas.getContext("2d"),
             viewport: viewport
         }).promise;
-        iconBox.innerHTML = "";
-        iconBox.appendChild(canvas);
+        iconBox.replaceChildren(canvas);
         iconBox.dataset.rendered = "true";
         pdf.destroy();
     } catch (err) {
@@ -214,19 +212,10 @@ async function renderPdfPreview(card) {
     }
 }
 
-function escapeHtml(str) {
-    return str.replace(/[&<>]/g, function(m) {
-        if (m === "&") return "&amp;";
-        if (m === "<") return "&lt;";
-        if (m === ">") return "&gt;";
-        return m;
-    });
-}
-
 let certResizeTimer;
-window.addEventListener("resize", () => {
+window.addEventListener("resize", function () {
     clearTimeout(certResizeTimer);
     certResizeTimer = setTimeout(alignCertificateCards, 150);
-});
+}, { passive: true });
 
 document.addEventListener("DOMContentLoaded", renderCertificates);
