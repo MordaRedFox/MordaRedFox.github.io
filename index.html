@@ -5,196 +5,306 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0,
           viewport-fit=cover">
     <title>Портфолио Куропатин В. С.</title>
-    <link rel="icon" type="image/x-icon" href="media/icons/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="media/icons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="media/icons/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="media/icons/apple-touch-icon.png">
+    <meta name="description"
+          content="Портфолио Владислава Куропатина — C++17/20 разработчика и 
+                   Data Scientist: проекты на C++ и Python, ML-модели, 
+                   численные алгоритмы, научные работы, достижения и сертификаты.">
+    <meta name="author" content="Владислав Сергеевич Куропатин">
+    <meta name="theme-color" content="#14b8a6">
+    <link rel="canonical" href="https://mordaredfox.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Портфолио Владислава Куропатина">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://mordaredfox.github.io/">
+    <meta property="og:title"
+          content="Владислав Куропатин — C++17/20 разработчик · Data Scientist">
+    <meta property="og:description"
+          content="Проекты на C++ и Python, ML-модели, численные алгоритмы, 
+                   научные конференции, хакатоны и сертификаты.">
+    <meta property="og:image"
+          content="https://mordaredfox.github.io/media/main/me.JPG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+          content="Владислав Куропатин — C++17/20 разработчик · Data Scientist">
+    <meta name="twitter:description"
+          content="Проекты на C++ и Python, ML-модели, численные алгоритмы, 
+                   достижения и сертификаты.">
+    <meta name="twitter:image"
+          content="https://mordaredfox.github.io/media/main/me.JPG">
+    <link rel="icon" type="image/x-icon"
+          href="media/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="media/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16"
+          href="media/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="media/icons/apple-touch-icon.png">
     <link rel="manifest" href="media/icons/site.webmanifest">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/binary.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/education.css">
     <link rel="stylesheet" href="css/skills.css">
     <link rel="stylesheet" href="css/achievements.css">
     <link rel="stylesheet" href="css/projects.css">
     <link rel="stylesheet" href="css/certificates.css">
+    <script>document.documentElement.classList.add('has-js');</script>
 </head>
 <body>
-    <div class="binary-wrapper">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-nav" id="siteNav">
+        <div class="site-nav__inner">
+            <button class="site-nav__burger" id="navBurger" type="button"
+                    aria-expanded="false" aria-controls="navPanel"
+                    aria-label="Меню навигации">
+                <span class="site-nav__burger-box" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+            </button>
+            <div class="site-nav__panel" id="navPanel">
+                <nav class="site-nav__links" aria-label="Разделы сайта">
+                    <a href="#about">Обо мне</a>
+                    <a href="#education">Образование</a>
+                    <a href="#skills">Навыки</a>
+                    <a href="#achievements">Достижения</a>
+                    <a href="#projects">Проекты</a>
+                    <a href="#certificates">Сертификаты</a>
+                </nav>
+                <div class="site-nav__actions" aria-label="Контакты">
+                    <a class="contact-btn contact-btn--primary site-nav__contact site-nav__contact--mail"
+                       href="mailto:mordaredfox@gmail.com"
+                       aria-label="Написать письмо: mordaredfox@gmail.com"
+                       title="Написать письмо">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-10 6L2 7"/>
+                        </svg>
+                        <span class="site-nav__contact-label">mordaredfox@gmail.com</span>
+                    </a>
+                    <a class="contact-btn site-nav__contact site-nav__contact--compact"
+                       href="https://t.me/MordaRedFox"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Telegram: @MordaRedFox"
+                       title="Telegram: @MordaRedFox">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        <span class="site-nav__contact-label">Telegram</span>
+                    </a>
+                    <a class="contact-btn site-nav__contact site-nav__contact--compact"
+                       href="https://github.com/MordaRedFox"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="GitHub: MordaRedFox"
+                       title="GitHub: MordaRedFox">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 
+                                     3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 
+                                     6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 
+                                     0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 
+                                     0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 
+                                     0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 
+                                     5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                        <span class="site-nav__contact-label">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="binary-wrapper" aria-hidden="true">
         <div class="binary-scroll" id="binaryScrollContainer"></div>
     </div>
+    <noscript>
+        <div class="noscript-notice" role="alert">
+            <strong>JavaScript отключён.</strong>
+            Разделы сайта (образование, навыки, достижения, проекты и
+            сертификаты) формируются скриптами и сейчас недоступны.
+            Связаться со мной можно напрямую:
+            <a href="mailto:mordaredfox@gmail.com">mordaredfox@gmail.com</a>,
+            <a href="https://t.me/MordaRedFox" target="_blank"
+               rel="noopener noreferrer">Telegram</a>,
+            <a href="https://github.com/MordaRedFox" target="_blank"
+               rel="noopener noreferrer">GitHub</a>.
+        </div>
+    </noscript>
     <div class="container">
-        <header class="hero">
+        <header class="hero" id="top">
             <h1 class="hero-title">Владислав Сергеевич Куропатин</h1>
             <p class="hero-subtitle">C++ 17/20 разработчик · Data Scientist</p>
         </header>
-        <section class="about" id="about">
-            <div class="about-card">
-                <div class="about-avatar">
-                    <img src="media/main/me.JPG" alt="Владислав Куропатин"
-                         class="avatar-image">
+        <main id="main">
+            <section class="about" id="about">
+                <div class="about-card">
+                    <div class="about-avatar">
+                        <img src="media/main/me.JPG" alt="Владислав Куропатин"
+                             class="avatar-image" width="230" height="230"
+                             decoding="async">
+                    </div>
+                    <div class="about-info">
+                        <h2>Обо мне</h2>
+                        <p>
+                            Привет! Я Владислав Куропатин – разработчик и студент
+                            РТУ МИРЭА. В IT пришел через увлечение разработкой.
+                            Постоянно изучаю новые технологии и тренды. Мой стек –
+                            C++17/20 (память, паттерны, численные алгоритмы) и Data
+                            Science (ML-пайплайны, нейросети, анализ данных на Python).
+                            C++ привлек сложностью и полным контролем над программой:
+                            скрытая в других языках «магия» здесь проявляется явно.
+                            Python использую в научной работе. Люблю анализировать
+                            большие данные и строить ML-модели для бизнеса. В
+                            свободное время – видеоигры, природа и внедорожные
+                            мотоциклы. Стремлюсь стать профессионалом в
+                            программировании и аналитике, открыт новым знаниям
+                            и опыту.
+                        </p>
+                    </div>
                 </div>
-                <div class="about-info">
-                    <h2>Обо мне</h2>
-                    <p>
-                        Привет! Я Владислав Куропатин – разработчик и студент 
-                        РТУ МИРЭА. В IT пришел через увлечение разработкой. 
-                        Постоянно изучаю новые технологии и тренды. Мой стек – 
-                        C++17/20 (память, паттерны, численные алгоритмы) и Data 
-                        Science (ML-пайплайны, нейросети, анализ данных на Python). 
-                        C++ привлек сложностью и полным контролем над программой: 
-                        скрытая в других языках «магия» здесь проявляется явно. 
-                        Python использую в научной работе. Люблю анализировать 
-                        большие данные и строить ML-модели для бизнеса. В 
-                        свободное время – видеоигры, природа и внедорожные 
-                        мотоциклы. Стремлюсь стать профессионалом в 
-                        программировании и аналитике, открыт новым знаниям 
-                        и опыту.
-                    </p>
+            </section>
+            <section class="education" id="education">
+                <h2 class="section-title">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838
+                                     L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08
+                                     a1 1 0 0 0 0 1.832l8.57 3.908
+                                     a2 2 0 0 0 1.66 0z"/>
+                            <path d="M22 10v6"/>
+                            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+                        </svg>
+                    </span>
+                    Образование
+                </h2>
+                <div id="educationContainer">
+                    <div class="loading-education">Загрузка образования...</div>
                 </div>
-            </div>
-        </section>
-        <section class="education" id="education">
-            <h2 class="section-title">
-                <span class="section-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="M21.42 10.922a1 1 0 0 0-.019-1.838
-                                 L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08
-                                 a1 1 0 0 0 0 1.832l8.57 3.908
-                                 a2 2 0 0 0 1.66 0z"/>
-                        <path d="M22 10v6"/>
-                        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                    </svg>
-                </span>
-                Образование
-            </h2>
-            <div id="educationContainer">
-                <div class="loading-education">Загрузка образования...</div>
-            </div>
-        </section>
-        <section class="skills-section" id="skills">
-            <h2 class="section-title">
-                <span class="section-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0
-                                 -2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0
-                                 1 0 12 18Z"/>
-                        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1
-                                 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0
-                                 1 1 12 18Z"/>
-                        <path d="M15 13a4.5 4.5 0 0 1-3-4
-                                 4.5 4.5 0 0 1-3 4"/>
-                        <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/>
-                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/>
-                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"/>
-                        <path d="M19.938 10.5a4 4 0 0 1 .585.396"/>
-                        <path d="M6 18a4 4 0 0 1-1.967-.516"/>
-                        <path d="M19.967 17.484A4 4 0 0 1 18 18"/>
-                    </svg>
-                </span>
-                Навыки и инструменты
-            </h2>
-            <div class="skills-grid" id="skillsGrid">
-                <div class="loading-skills">Загрузка навыков...</div>
-            </div>
-        </section>
-        <section class="achievements" id="achievements">
-            <h2 class="section-title">
-                <span class="section-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-                        <path d="M4 22h16"/>
-                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21
-                                 C7.85 18.75 7 20.24 7 22"/>
-                        <path d="M14 14.66V17c0 .55.47.98.97 1.21
-                                 C16.15 18.75 17 20.24 17 22"/>
-                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-                    </svg>
-                </span>
-                Мои достижения
-            </h2>
-            <div class="achievements-grid" id="achievementsGrid">
-                <div class="loading-achievements">Загрузка достижений...</div>
-            </div>
-        </section>
-        <section class="projects" id="projects">
-            <h2 class="section-title">
-                <span class="section-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h
-                                 -7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0
-                                 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0
-                                 0 0 2 2Z"/>
-                    </svg>
-                </span>
-                Мои проекты
-            </h2>
-            <div class="projects-grid" id="projectsGrid">
-                <div class="loading">Загрузка проектов...</div>
-            </div>
-        </section>
-        <section class="certificates" id="certificates">
-            <h2 class="section-title">
-                <span class="section-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1
-                                 -.81.47l-3.58-2.687a1 1 0 0 0-1.197
-                                 0l-3.586 2.686a.5.5 0 0 1-.81-.469
-                                 l1.514-8.526"/>
-                        <circle cx="12" cy="8" r="6"/>
-                    </svg>
-                </span>
-                Мои сертификаты
-            </h2>
-            <div id="certificatesContainer">
-                <div class="loading-certificates">Загрузка сертификатов...</div>
-            </div>
-        </section>
+            </section>
+            <section class="skills-section" id="skills">
+                <h2 class="section-title">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0
+                                     -2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0
+                                     1 0 12 18Z"/>
+                            <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1
+                                     2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0
+                                     1 1 12 18Z"/>
+                            <path d="M15 13a4.5 4.5 0 0 1-3-4
+                                     4.5 4.5 0 0 1-3 4"/>
+                            <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/>
+                            <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/>
+                            <path d="M3.477 10.896a4 4 0 0 1 .585-.396"/>
+                            <path d="M19.938 10.5a4 4 0 0 1 .585.396"/>
+                            <path d="M6 18a4 4 0 0 1-1.967-.516"/>
+                            <path d="M19.967 17.484A4 4 0 0 1 18 18"/>
+                        </svg>
+                    </span>
+                    Навыки и инструменты
+                </h2>
+                <div class="skills-grid" id="skillsGrid">
+                    <div class="loading-skills">Загрузка навыков...</div>
+                </div>
+            </section>
+            <section class="achievements" id="achievements">
+                <h2 class="section-title">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                            <path d="M4 22h16"/>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21
+                                     C7.85 18.75 7 20.24 7 22"/>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21
+                                     C16.15 18.75 17 20.24 17 22"/>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                        </svg>
+                    </span>
+                    Мои достижения
+                </h2>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <div class="loading-achievements">Загрузка достижений...</div>
+                </div>
+            </section>
+            <section class="projects" id="projects">
+                <h2 class="section-title">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h
+                                     -7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0
+                                     0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0
+                                     0 0 2 2Z"/>
+                        </svg>
+                    </span>
+                    Мои проекты
+                </h2>
+                <div class="projects-grid" id="projectsGrid">
+                    <div class="loading">Загрузка проектов...</div>
+                </div>
+            </section>
+            <section class="certificates" id="certificates">
+                <h2 class="section-title">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1
+                                     -.81.47l-3.58-2.687a1 1 0 0 0-1.197
+                                     0l-3.586 2.686a.5.5 0 0 1-.81-.469
+                                     l1.514-8.526"/>
+                            <circle cx="12" cy="8" r="6"/>
+                        </svg>
+                    </span>
+                    Мои сертификаты
+                </h2>
+                <div id="certificatesContainer">
+                    <div class="loading-certificates">Загрузка сертификатов...</div>
+                </div>
+            </section>
+        </main>
         <footer class="footer">
             <p>
-                Владислав Куропатин · <strong>Портфолио</strong> · 
+                Владислав Куропатин · <strong>Портфолио</strong> ·
                 <span id="current-year">2026</span>
             </p>
         </footer>
     </div>
-    <div id="imageModal" class="modal">
-        <span class="modal-close">&times;</span>
-        <img class="modal-content" id="modalImage">
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true"
+         aria-labelledby="modalCaption" hidden>
+        <button class="modal-close" id="modalClose" type="button"
+                aria-label="Закрыть просмотр изображения">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="modal-spinner" aria-hidden="true"></div>
+        <figure class="modal-figure">
+            <img class="modal-content" id="modalImage" alt="">
+            <figcaption class="modal-caption" id="modalCaption">
+                Просмотр изображения
+            </figcaption>
+        </figure>
     </div>
     <script src="js/vendor/pdfjs/pdf.min.js"></script>
+    <script src="js/utils/escape_html.js"></script>
     <script src="js/utils/update_year.js"></script>
     <script src="js/utils/binary.js"></script>
+    <script src="js/utils/nav.js"></script>
     <script src="js/data/education_data.js"></script>
     <script src="js/data/skills_data.js"></script>
     <script src="js/data/achievements_data.js"></script>
     <script src="js/data/projects_data.js"></script>
     <script src="js/data/certificates_data.js"></script>
-    <script src="js/components/avatar_modal.js"></script>
+    <script src="js/components/image_modal.js"></script>
     <script src="js/components/education.js"></script>
     <script src="js/components/skills.js"></script>
     <script src="js/components/achievements.js"></script>
