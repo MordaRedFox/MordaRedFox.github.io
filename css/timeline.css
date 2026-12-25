@@ -224,6 +224,10 @@
     color: inherit;
 }
 
+.timeline-photo-button picture {
+    display: contents;
+}
+
 .timeline-photo-button img {
     display: block;
     width: 100%;

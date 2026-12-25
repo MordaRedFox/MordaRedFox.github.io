@@ -27,6 +27,10 @@
     min-height: 0;
 }
 
+.modal-picture {
+    display: contents;
+}
+
 .modal-content {
     display: block;
     max-width: 100%;

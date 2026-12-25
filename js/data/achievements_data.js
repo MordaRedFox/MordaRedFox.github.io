@@ -1,7 +1,9 @@
 // Данные достижений
+// Изображения: media/achievements/png/<имя>.png - fallback,
+//              media/achievements/avif/<имя>.avif - основной формат
 const achievementsData = [
     {
-        image: "media/achievements/it_marathon.png",
+        image: "media/achievements/png/it_marathon.png",
         title: "Победитель хакатона, 2025",
         description: "С командой занял второе место во Всероссийском " +
             "IT-марафоне: «Цифровые инструменты для бизнеса – 2025», " +
@@ -14,7 +16,7 @@ const achievementsData = [
         likes: 24
     },
     {
-        image: "media/achievements/security_digital_universe_2026.png",
+        image: "media/achievements/png/security_digital_universe_2026.png",
         title: "Диплом I степени научной конференции, 2026",
         description: "Победитель III Ежегодного международного форума " +
             "студентов и молодых ученых «Безопасность в цифровой " +
@@ -27,7 +29,7 @@ const achievementsData = [
         likes: 15
     },
     {
-        image: "media/achievements/digital_economy_and_security.png",
+        image: "media/achievements/png/digital_economy_and_security.png",
         title: "Диплом I степени научной конференции, 2026",
         description: "Победитель IV Ежегодной всероссийской студенческой " +
             "конференции c международным участием «Цифровая экономика и " +
@@ -40,7 +42,7 @@ const achievementsData = [
         likes: 13
     },
     {
-        image: "media/achievements/modern_trends_tech_dev_2026.png",
+        image: "media/achievements/png/modern_trends_tech_dev_2026.png",
         title: "Диплом II степени научной конференции, 2026",
         description: "Победитель XI Научно-технической конференции " +
             "студентов и аспирантов РТУ МИРЭА «Современные тренды " +
@@ -53,7 +55,7 @@ const achievementsData = [
         likes: 9
     },
     {
-        image: "media/achievements/mtc_true_tech_champ_2026.png",
+        image: "media/achievements/png/mtc_true_tech_champ_2026.png",
         title: "Полуфиналист «True Tech Champ 2026»",
         description: "Дошел до полуфинала в алгоритмическом треке " +
             "ИТ-чемпионата MTC «True Tech Champ 2026». Трек " +
@@ -64,7 +66,7 @@ const achievementsData = [
         likes: 10
     },
     {
-        image: "media/achievements/ru_code_2025.png",
+        image: "media/achievements/png/ru_code_2025.png",
         title: "Финалист чемпионата «РуКод 2025»",
         description: "Дошел до финала международного чемпионата по " +
             "алгоритмическому программированию «РуКод 2025». " +
@@ -75,7 +77,7 @@ const achievementsData = [
         likes: 5
     },
     {
-        image: "media/achievements/mtc_true_tech_champ_2025.png",
+        image: "media/achievements/png/mtc_true_tech_champ_2025.png",
         title: "Полуфиналист «True Tech Champ 2025»",
         description: "Дошел до полуфинала в алгоритмическом треке " +
             "ИТ-чемпионата MTC «True Tech Champ 2025». Трек " +

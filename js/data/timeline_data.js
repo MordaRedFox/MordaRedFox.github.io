@@ -1,4 +1,6 @@
 // Данные таймлайна
+// Фотографии: media/timeline/png/<событие>/<n>.png  - fallback,
+//             media/timeline/avif/<событие>/<n>.avif - основной формат
 // Поле photos принимает один путь или массив путей
 const timelineData = [
     {
@@ -19,8 +21,8 @@ const timelineData = [
             "кадров. В составе делегации познакомился с докладами представителей отрасли " +
             "и выставкой отечественных цифровых транспортных технологий.",
         photos: [
-            "media/timeline/digital-transportation-2025/1.png",
-            "media/timeline/digital-transportation-2025/2.png",
+            "media/timeline/png/digital-transportation-2025/1.png",
+            "media/timeline/png/digital-transportation-2025/2.png"
         ]
     },
     {
@@ -42,7 +44,7 @@ const timelineData = [
             "финал вошел в «Книгу рекордов России» как самое массовое соревнование " +
             "по программированию.",
         photos: [
-            "media/timeline/rucode-2025/1.png",
+            "media/timeline/png/rucode-2025/1.png"
         ]
     },
     {
@@ -64,7 +66,7 @@ const timelineData = [
             "гибрид-реалити-шоу: лайв-кодинг и битва роботов. Общий призовой фонд – " +
             "10,25 млн рублей, из них 2,75 млн рублей в алгоритмическом треке.",
         photos: [
-            "media/timeline/true-tech-champ-2025/1.png",
+            "media/timeline/png/true-tech-champ-2025/1.png"
         ]
     },
     {
@@ -86,7 +88,7 @@ const timelineData = [
             "соревновательное решение задач с практикой научной коммуникации – " +
             "аргументацией собственной позиции и разбором решений соперников.",
         photos: [
-            "media/timeline/math-battle-ikb-2025/1.png",
+            "media/timeline/png/math-battle-ikb-2025/1.png"
         ]
     },
     {
@@ -115,7 +117,7 @@ const timelineData = [
             "квалификации цифровых следов и впервые – секцию на английском языке " +
             "с международным участием.",
         photos: [
-            "media/timeline/digitalization-of-justice-2025/1.png",
+            "media/timeline/png/digitalization-of-justice-2025/1.png"
         ]
     },
     {
@@ -140,10 +142,10 @@ const timelineData = [
             "совместно с фирмой «1С» и объединил более 250 команд из более чем 50 " +
             "регионов России; по итогам очного финала команда заняла II место.",
         photos: [
-            "media/timeline/it-marathon-2025/1.png",
-            "media/timeline/it-marathon-2025/2.png",
-            "media/timeline/it-marathon-2025/3.png",
-            "media/timeline/it-marathon-2025/4.png",
+            "media/timeline/png/it-marathon-2025/1.png",
+            "media/timeline/png/it-marathon-2025/2.png",
+            "media/timeline/png/it-marathon-2025/3.png",
+            "media/timeline/png/it-marathon-2025/4.png"
         ]
     },
     {
@@ -163,7 +165,7 @@ const timelineData = [
             "платформе конкурса. Выполнял задания по цифровым навыкам и применению " +
             "искусственного интеллекта, соревнуясь в рейтинге своей категории.",
         photos: [
-            "media/timeline/digital-marathon-2026/1.png",
+            "media/timeline/png/digital-marathon-2026/1.png"
         ]
     },
     {
@@ -188,7 +190,7 @@ const timelineData = [
             "и роботизация производства, беспилотные авиационные системы, экономика " +
             "данных и цифровая трансформация, перспективные космические технологии.",
         photos: [
-            "media/timeline/modern-tech-trends-2026/1.png",
+            "media/timeline/png/modern-tech-trends-2026/1.png"
         ]
     },
     {
@@ -213,8 +215,8 @@ const timelineData = [
             "предприятий и государственных структур, молодых исследователей " +
             "и студентов; на секциях было представлено более 300 докладов.",
         photos: [
-            "media/timeline/space-technologies-2026/1.png",
-            "media/timeline/space-technologies-2026/2.png",
+            "media/timeline/png/space-technologies-2026/1.png",
+            "media/timeline/png/space-technologies-2026/2.png"
         ]
     },
     {
@@ -235,7 +237,7 @@ const timelineData = [
             "в цифровой среде. Победа стала очередным признанием исследования " +
             "на стыке вычислительной математики и космической баллистики.",
         photos: [
-            "media/timeline/security-digital-universe-2026/1.png",
+            "media/timeline/png/security-digital-universe-2026/1.png"
         ]
     },
     {
@@ -255,8 +257,8 @@ const timelineData = [
             "Экскурсия позволила увидеть работу технологической компании изнутри " +
             "и лучше сориентироваться в возможностях старта карьеры.",
         photos: [
-            "media/timeline/yandex-office-tour-2026/1.png",
-            "media/timeline/yandex-office-tour-2026/2.png",
+            "media/timeline/png/yandex-office-tour-2026/1.png",
+            "media/timeline/png/yandex-office-tour-2026/2.png"
         ]
     },
     {
@@ -285,7 +287,7 @@ const timelineData = [
             "по стоимости и длине, и предоставляет REST API для загрузки данных, " +
             "запуска трассировки и опроса статуса.",
         photos: [
-            "media/timeline/lct-2026/1.png",
+            "media/timeline/png/lct-2026/1.png"
         ]
     },
     {
@@ -304,8 +306,8 @@ const timelineData = [
             "знакомились с подразделениями компании и требованиями к кандидатам, " +
             "получали рекомендации по дальнейшим карьерным шагам.",
         photos: [
-            "media/timeline/ozon-on-2026/1.png",
-            "media/timeline/ozon-on-2026/2.png",
+            "media/timeline/png/ozon-on-2026/1.png",
+            "media/timeline/png/ozon-on-2026/2.png"
         ]
     },
     {
@@ -327,7 +329,7 @@ const timelineData = [
             "с 1970 года и считается крупнейшим международным студенческим командным " +
             "чемпионатом по программированию.",
         photos: [
-            "media/timeline/icpc-selection-2026/1.png",
+            "media/timeline/png/icpc-selection-2026/1.png"
         ]
     },
     {
@@ -353,8 +355,8 @@ const timelineData = [
             "традиционных ценностей в устойчивом развитии государства и формирование " +
             "полицентричного мира.",
         photos: [
-            "media/timeline/values-of-future-world-2026/1.png",
-            "media/timeline/values-of-future-world-2026/2.png",
+            "media/timeline/png/values-of-future-world-2026/1.png",
+            "media/timeline/png/values-of-future-world-2026/2.png"
         ]
     },
     {
@@ -376,7 +378,7 @@ const timelineData = [
             "10,25 млн рублей, из них 2,75 млн рублей в алгоритмическом треке; лучшие " +
             "участники получают шанс на стажировку в МТС Web Services.",
         photos: [
-            "media/timeline/true-tech-champ-2026/1.png",
+            "media/timeline/png/true-tech-champ-2026/1.png"
         ]
     },
     {
@@ -401,10 +403,10 @@ const timelineData = [
             "оценки страховых рисков и обоснования решений об условиях страхования. " +
             "Конференция проводится в РТУ МИРЭА ежегодно с 2024 года и посвящена " +
             "актуальным проблемам цифровой экономики, информационной безопасности " +
-            " и внедрения цифровых технологий в бизнес.",
+            "и внедрения цифровых технологий в бизнес.",
         photos: [
-            "media/timeline/digital-economy-security-2026/1.png",
-            "media/timeline/digital-economy-security-2026/2.png",
+            "media/timeline/png/digital-economy-security-2026/1.png",
+            "media/timeline/png/digital-economy-security-2026/2.png"
         ]
     },
     {
@@ -434,7 +436,7 @@ const timelineData = [
             "участие в ICPC. По сумме баллов вошел в тройку сильнейших участников " +
             "номинации и получил право бороться за победу в финале.",
         photos: [
-            "media/timeline/student-of-the-year-2026/1.png"
+            "media/timeline/png/student-of-the-year-2026/1.png"
         ]
     }
 ];

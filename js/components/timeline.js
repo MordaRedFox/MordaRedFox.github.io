@@ -37,6 +37,14 @@
         return String(value == null ? "" : value);
     }
 
+    // media/timeline/png/<событие>/1.png -> media/timeline/avif/<событие>/1.avif
+    // Если путь не подпадает под соглашение - возвращаем "" и работаем как раньше
+    function avifFromPng(src) {
+        if (typeof src !== "string") return "";
+        if (!/\/png\/.+\.png$/i.test(src)) return "";
+        return src.replace(/^(.*)\/png\/(.+)\.png$/i, "$1/avif/$2.avif");
+    }
+
     function sortItems(items) {
         return items.slice().sort(function (a, b) {
             const left = String(a.timestamp || "");
@@ -66,19 +74,36 @@
         '</div>';
     }
 
-    function renderSinglePhoto(src, altBase) {
+    function renderPhotoButton(src, alt, ariaLabel, loading) {
         const safeSrc = safe(src);
-        const safeAlt = safe(altBase);
+        const safeAvif = safe(avifFromPng(src));
+        const safeAlt = safe(alt);
+        return (
+            '<button type="button" class="timeline-photo-button"' +
+            ' data-modal-src="' + safeSrc + '"' +
+            (safeAvif ? ' data-modal-src-avif="' + safeAvif + '"' : '') +
+            ' data-modal-alt="' + safeAlt + '"' +
+            ' aria-label="' + safe(ariaLabel) + '">' +
+                '<picture>' +
+                    (safeAvif
+                        ? '<source type="image/avif" srcset="' + safeAvif + '">'
+                        : '') +
+                    '<img src="' + safeSrc + '" alt="' + safeAlt + '"' +
+                    ' loading="' + loading + '" decoding="async" draggable="false">' +
+                '</picture>' +
+            '</button>'
+        );
+    }
+
+    function renderSinglePhoto(src, altBase) {
         return (
             '<div class="timeline-media">' +
-                '<button type="button" class="timeline-photo-button"' +
-                ' data-modal-src="' + safeSrc + '"' +
-                ' data-modal-alt="' + safeAlt + '"' +
-                ' aria-label="Открыть изображение в полном размере: ' +
-                    safeAlt + '">' +
-                    '<img src="' + safeSrc + '" alt="' + safeAlt + '"' +
-                    ' loading="lazy" decoding="async" draggable="false">' +
-                '</button>' +
+                renderPhotoButton(
+                    src,
+                    altBase,
+                    'Открыть изображение в полном размере: ' + altBase,
+                    'lazy'
+                ) +
             '</div>'
         );
     }
@@ -86,19 +111,15 @@
     function renderCarousel(photos, altBase) {
         const total = photos.length;
         const slides = photos.map(function (src, i) {
-            const safeSrc = safe(src);
-            const alt = safe(altBase + ' — фото ' + (i + 1));
             return (
                 '<div class="timeline-slide">' +
-                    '<button type="button" class="timeline-photo-button"' +
-                    ' data-modal-src="' + safeSrc + '"' +
-                    ' data-modal-alt="' + alt + '"' +
-                    ' aria-label="Открыть фото ' + (i + 1) + ' из ' + total +
-                        ' в полном размере">' +
-                        '<img src="' + safeSrc + '" alt="' + alt + '"' +
-                        ' loading="' + (i === 0 ? 'eager' : 'lazy') + '"' +
-                        ' decoding="async" draggable="false">' +
-                    '</button>' +
+                    renderPhotoButton(
+                        src,
+                        altBase + ' — фото ' + (i + 1),
+                        'Открыть фото ' + (i + 1) + ' из ' + total +
+                            ' в полном размере',
+                        i === 0 ? 'eager' : 'lazy'
+                    ) +
                 '</div>'
             );
         }).join('');
@@ -198,10 +219,26 @@
     function handleBrokenImages(root) {
         root.querySelectorAll('.timeline-photo-button img')
             .forEach(function (img) {
-                img.addEventListener('error', function () {
+                img.addEventListener('error', function onError() {
                     const btn = img.closest('.timeline-photo-button');
                     if (!btn) return;
+                    // Если не загрузился AVIF - повторяем попытку на PNG,
+                    // убрав <source>: браузер сам не откатывается на img.src
+                    const picture = img.closest('picture');
+                    const source = picture
+                        ? picture.querySelector('source[type="image/avif"]')
+                        : null;
+                    const fallback = btn.dataset.modalSrc;
+                    if (source && fallback) {
+                        source.remove();
+                        btn.removeAttribute('data-modal-src-avif');
+                        img.removeAttribute('src');
+                        img.src = fallback;
+                        return;
+                    }
+                    img.removeEventListener('error', onError);
                     btn.removeAttribute('data-modal-src');
+                    btn.removeAttribute('data-modal-src-avif');
                     btn.removeAttribute('data-modal-alt');
                     btn.setAttribute('aria-disabled', 'true');
                     btn.classList.add('timeline-photo--error');
@@ -209,7 +246,7 @@
                     text.className = 'timeline-photo-error-text';
                     text.textContent = 'Изображение недоступно';
                     btn.replaceChildren(text);
-                }, { once: true });
+                });
             });
     }
 

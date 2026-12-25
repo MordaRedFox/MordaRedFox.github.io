@@ -22,7 +22,7 @@
           content="Проекты на C++ и Python, ML-модели, численные алгоритмы, 
                    научные конференции, хакатоны и сертификаты.">
     <meta property="og:image"
-          content="https://mordaredfox.github.io/media/main/me.JPG">
+          content="https://mordaredfox.github.io/media/main/png/me.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
           content="Владислав Куропатин — C++17/20 разработчик · Data Scientist">
@@ -30,7 +30,7 @@
           content="Проекты на C++ и Python, ML-модели, численные алгоритмы, 
                    достижения и сертификаты.">
     <meta name="twitter:image"
-          content="https://mordaredfox.github.io/media/main/me.JPG">
+          content="https://mordaredfox.github.io/media/main/png/me.png">
     <link rel="icon" type="image/x-icon"
           href="media/icons/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32"
@@ -139,9 +139,20 @@
             <section class="about" id="about">
                 <div class="about-card">
                     <div class="about-avatar">
-                        <img src="media/main/me.JPG" alt="Владислав Куропатин"
-                             class="avatar-image" width="230" height="230"
-                             decoding="async">
+                        <button type="button" class="avatar-button"
+                                data-modal-src="media/main/png/me.png"
+                                data-modal-src-avif="media/main/avif/me.avif"
+                                data-modal-alt="Владислав Куропатин"
+                                aria-label="Открыть фото в полном размере: Владислав Куропатин">
+                            <picture>
+                                <source type="image/avif"
+                                        srcset="media/main/avif/me.avif">
+                                <img src="media/main/png/me.png"
+                                     alt="Владислав Куропатин"
+                                     class="avatar-image" width="230" height="230"
+                                     decoding="async">
+                            </picture>
+                        </button>
                     </div>
                     <div class="about-info">
                         <h2>Обо мне</h2>
@@ -289,7 +300,10 @@
         </button>
         <div class="modal-spinner" aria-hidden="true"></div>
         <figure class="modal-figure">
-            <img class="modal-content" id="modalImage" alt="">
+            <picture class="modal-picture">
+                <source id="modalImageAvif" type="image/avif">
+                <img class="modal-content" id="modalImage" alt="">
+            </picture>
             <figcaption class="modal-caption" id="modalCaption">
                 Просмотр изображения
             </figcaption>

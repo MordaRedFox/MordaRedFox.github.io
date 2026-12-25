@@ -30,6 +30,15 @@ const SC_CARD_TILT = 5;
 const SC_CARD_SCALE = 1.06;
 const SC_CARD_TRAVEL_UP = 14;
 const SC_CARD_TRAVEL_DOWN = 18;
+
+// AVIF лежит рядом с PNG: media/achievements/png/x.png -> media/achievements/avif/x.avif
+// Если путь не подпадает под соглашение - возвращаем "" и работаем как раньше
+function avifFromPng(path) {
+    if (typeof path !== "string") return "";
+    if (!/\/png\/[^/]+\.png$/i.test(path)) return "";
+    return path.replace(/\/png\/([^/]+)\.png$/i, "/avif/$1.avif");
+}
+
 let memeAudio = null;
 let likesMemory = [];
 let achievementsExpanded = false;
@@ -564,16 +573,23 @@ function renderAchievements() {
         const isHidden = idx >= ACHIEVEMENTS_VISIBLE_COUNT ? " is-hidden" : "";
         const safeTitle = escapeHtml(item.title);
         const safeImage = escapeHtml(item.image);
+        const safeAvif = escapeHtml(avifFromPng(item.image));
         return (
             '<article class="achievement-card' + isHidden + '"' +
             ' data-achievement-index="' + idx + '">' +
                 '<button type="button" class="achievement-image-button"' +
                 ' data-modal-src="' + safeImage + '"' +
+                (safeAvif ? ' data-modal-src-avif="' + safeAvif + '"' : '') +
                 ' data-modal-alt="' + safeTitle + '"' +
                 ' aria-label="Открыть диплом в полном размере: ' + safeTitle + '">' +
-                    '<img src="' + safeImage + '" alt="' + safeTitle + '"' +
-                    ' class="achievement-image ' + orientationClass + '"' +
-                    ' loading="lazy" decoding="async">' +
+                    '<picture>' +
+                        (safeAvif
+                            ? '<source type="image/avif" srcset="' + safeAvif + '">'
+                            : '') +
+                        '<img src="' + safeImage + '" alt="' + safeTitle + '"' +
+                        ' class="achievement-image ' + orientationClass + '"' +
+                        ' loading="lazy" decoding="async">' +
+                    '</picture>' +
                 '</button>' +
                 '<div class="achievement-content">' +
                     '<h3 class="achievement-title">' + safeTitle + '</h3>' +

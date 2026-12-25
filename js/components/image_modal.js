@@ -1,5 +1,7 @@
-// Единое модальное окно изображений: аватар, дипломы и любые [data-modal-src].
-// Escape, блокировка скролла, focus-trap, возврат фокуса, подпись и загрузка
+// Единое модальное окно изображений: аватар, дипломы, фото таймлайна
+// и любые [data-modal-src]. Escape, блокировка скролла, focus-trap,
+// возврат фокуса, подпись и загрузка.
+// Опциональный AVIF-источник берется из data-modal-src-avif
 (function () {
     "use strict";
     const FOCUSABLE =
@@ -8,6 +10,7 @@
         '[tabindex]:not([tabindex="-1"])';
     let modal = null;
     let modalImg = null;
+    let modalSource = null;
     let caption = null;
     let closeBtn = null;
     let lastFocused = null;
@@ -17,6 +20,7 @@
         if (modal) return true;
         modal = document.getElementById("imageModal");
         modalImg = document.getElementById("modalImage");
+        modalSource = document.getElementById("modalImageAvif");
         caption = document.getElementById("modalCaption");
         closeBtn = document.getElementById("modalClose");
         return Boolean(modal && modalImg);
@@ -36,7 +40,7 @@
         document.documentElement.style.removeProperty("--scrollbar-comp");
     }
 
-    function open(src, alt, trigger) {
+    function open(src, alt, trigger, avifSrc) {
         if (!cache() || !src) return;
         lastFocused = trigger || document.activeElement;
         const text = alt && String(alt).trim() ? String(alt) : "Просмотр изображения";
@@ -46,6 +50,13 @@
         modal.hidden = false;
         isOpen = true;
         lockScroll();
+        if (modalSource) {
+            if (avifSrc) {
+                modalSource.setAttribute("srcset", avifSrc);
+            } else {
+                modalSource.removeAttribute("srcset");
+            }
+        }
         if (modalImg.getAttribute("src") !== src) {
             modalImg.src = src;
         } else if (modalImg.complete) {
@@ -94,15 +105,12 @@
     document.addEventListener("click", function (e) {
         const target = e.target;
         if (!target || !target.closest) return;
-        const trigger = target.closest("[data-modal-src], .avatar-image");
+        const trigger = target.closest("[data-modal-src]");
         if (trigger) {
-            const src = trigger.dataset && trigger.dataset.modalSrc
-                ? trigger.dataset.modalSrc
-                : (trigger.currentSrc || trigger.src);
-            const alt = trigger.dataset && trigger.dataset.modalAlt
-                ? trigger.dataset.modalAlt
-                : trigger.alt;
-            open(src, alt, trigger);
+            const src = trigger.dataset.modalSrc;
+            const alt = trigger.dataset.modalAlt || trigger.alt;
+            const avif = trigger.dataset.modalSrcAvif || "";
+            open(src, alt, trigger, avif);
             return;
         }
         if (!isOpen || !cache()) return;
@@ -114,7 +122,6 @@
             close();
         }
     });
-
     document.addEventListener("keydown", function (e) {
         if (!isOpen || !cache()) return;
         if (e.key === "Escape") {
@@ -124,17 +131,25 @@
         }
         if (e.key === "Tab") trapFocus(e);
     });
-
     document.addEventListener("DOMContentLoaded", function () {
         if (!cache()) return;
         modalImg.addEventListener("load", function () {
             modal.classList.remove("is-loading");
         });
         modalImg.addEventListener("error", function () {
+            // AVIF не загрузился - пробуем PNG, сняв <source>
+            if (modalSource && modalSource.hasAttribute("srcset")) {
+                modalSource.removeAttribute("srcset");
+                const fallback = modalImg.getAttribute("src");
+                if (fallback) {
+                    modalImg.removeAttribute("src");
+                    modalImg.src = fallback;
+                    return;
+                }
+            }
             modal.classList.remove("is-loading");
             if (caption) caption.textContent = "Не удалось загрузить изображение";
         });
     });
-
     window.imageModal = { open: open, close: close };
 })();
